@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  .lbl-short { display: none; }
+  @media (max-width: 640px) {
+    .lbl-full { display: none; }
+    .lbl-short { display: inline; }
+    /* On mobile, every tooltip becomes a fixed, screen-centered card so it can never crop off-frame. */
+    .m-tip { position: fixed !important; left: 50% !important; right: auto !important; top: auto !important; bottom: 24px !important; transform: translateX(-50%) !important; width: min(340px, calc(100vw - 32px)) !important; max-width: none !important; z-index: 60 !important; }
+    .m-tip .debt-tip-arrow { display: none !important; }
+  }
+</style>
+</helmet>
+<div style="width:100%;font-family:Manrope,-apple-system,sans-serif;color:#040011">
+
+  <sc-if value="{{ showTabs }}" hint-placeholder-val="{{ true }}">
+    <div style="position:relative;display:flex;background:#eceef1;border-radius:12px;padding:6px;margin-bottom:24px;width:100%">
+      <div style="{{ tabBlob }}"></div>
+      <button type="button" onClick="{{ pickLoan }}" style="{{ tabLoan }}">Boat loan</button>
+      <button type="button" onClick="{{ pickAff }}" style="{{ tabAff }}">Affordability</button>
+      <button type="button" onClick="{{ pickRefi }}" style="{{ tabRefi }}">Refinance</button>
+    </div>
+  </sc-if>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;align-items:stretch">
+
+    <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:24px;padding:clamp(22px,3.5vw,38px);box-shadow:0 20px 40px -22px rgba(38,7,84,0.12)">
+
+      <sc-if value="{{ showLoan }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:26px">
+          <div>
+            <span style="display:block;font:800 14px Manrope;letter-spacing:0.2em;text-transform:uppercase;color:#494550;margin-bottom:10px">Boat purchase price</span>
+            <div style="position:relative">
+              <span style="position:absolute;left:18px;top:50%;transform:translateY(-50%);font:700 20px Manrope;color:#8a8594">$</span>
+              <input inputmode="numeric" placeholder="0" value="{{ priceStr }}" onInput="{{ onPrice }}" style="width:100%;box-sizing:border-box;background:#f3f4f5;border:none;border-radius:14px;padding:16px 16px 16px 36px;font:700 22px Manrope;color:#040011;box-shadow:inset 0 2px 4px rgba(0,0,0,0.05);outline:none" />
+            </div>
+          </div>
+          <div>
+            <span style="display:block;font:800 14px Manrope;letter-spacing:0.2em;text-transform:uppercase;color:#494550;margin-bottom:10px">Down payment</span>
+            <div style="display:flex;gap:8px">
+              <button type="button" onClick="{{ down10 }}" style="{{ d10 }}">10%</button>
+              <button type="button" onClick="{{ down20 }}" style="{{ d20 }}">20%</button>
+              <button type="button" onClick="{{ downOther }}" style="{{ dOther }}">Other</button>
+            </div>
+            <sc-if value="{{ downCustom }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;gap:8px;margin-top:10px">
+                <div style="display:flex;background:#eceef1;border-radius:12px;padding:4px;gap:4px;flex:0 0 auto">
+                  <button type="button" onClick="{{ unitPct }}" style="{{ uPct }}">%</button>
+                  <button type="button" onClick="{{ unitDollar }}" style="{{ uDollar }}">$</button>
+                </div>
+                <div style="position:relative;flex:1">
+                  <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);font:700 16px Manrope;color:#8a8594">{{ downPrefix }}</span>
+                  <input inputmode="numeric" placeholder="0" value="{{ downCustomStr }}" onInput="{{ onDownCustom }}" style="width:100%;box-sizing:border-box;background:#f3f4f5;border:none;border-radius:12px;padding:13px 14px 13px 40px;font:700 17px Manrope;color:#040011;box-shadow:inset 0 2px 4px rgba(0,0,0,0.05);outline:none" />
+                </div>
+              </div>
+              <span style="display:block;font:500 14px Manrope;color:#260754;font-weight:700;margin-top:8px">{{ downEcho }}</span>
+            </sc-if>
+          </div>
+          <div>
+            <span style="display:block;font:800 14px Manrope;letter-spacing:0.2em;text-transform:uppercase;color:#494550;margin-bottom:10px">Loan term</span>
+            <div style="display:flex;gap:8px">
+              <button type="button" onClick="{{ term10 }}" style="{{ t10 }}">10 years</button>
+              <button type="button" onClick="{{ term20 }}" style="{{ t20 }}">20 years</button>
+              <button type="button" onClick="{{ termOther }}" style="{{ tOther }}">Other</button>
+            </div>
+            <sc-if value="{{ termCustom }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:center;justify-content:space-between;background:#f3f4f5;border-radius:14px;padding:8px;box-shadow:inset 0 2px 4px rgba(0,0,0,0.05);margin-top:10px">
+                <button type="button" onClick="{{ termDown }}" style="width:44px;height:44px;border:none;background:#fff;border-radius:11px;font:700 22px Manrope;color:#260754;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.08)">&minus;</button>
+                <span style="font:700 18px Manrope;color:#040011">{{ termLabel }}</span>
+                <button type="button" onClick="{{ termUp }}" style="width:44px;height:44px;border:none;background:#fff;border-radius:11px;font:700 22px Manrope;color:#260754;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.08)">+</button>
+              </div>
+            </sc-if>
+            <span style="display:block;font:500 14px Manrope;color:#8a8594;margin-top:8px">Terms from 5 to 20 years. Loan minimum of $50,000.</span>
+          </div>
+          <div>
+            <span style="display:block;font:800 14px Manrope;letter-spacing:0.2em;text-transform:uppercase;color:#494550;margin-bottom:10px">Interest rate</span>
+            <div style="display:flex;align-items:center;justify-content:space-between;background:#f3f4f5;border-radius:14px;padding:8px;box-shadow:inset 0 2px 4px rgba(0,0,0,0.05)">
+              <button type="button" onClick="{{ rateDown }}" style="width:44px;height:44px;border:none;background:#fff;border-radius:11px;font:700 22px Manrope;color:#260754;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.08)">&minus;</button>
+              <span style="font:700 18px Manrope;color:#040011">{{ loanRateLabel }}</span>
+              <button type="button" onClick="{{ rateUp }}" style="width:44px;height:44px;border:none;background:#fff;border-radius:11px;font:700 22px Manrope;color:#260754;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.08)">+</button>
+            </div>
+            <span style="display:block;font:500 14px Manrope;color:#8a8594;margin-top:8px">Rates start from 5.99% APR as of July 2026.</span>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showAff }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:24px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px">
+            <div>
+              <span style="display:block;font:800 14px Manrope;letter-spacing:0.2em;text-transform:uppercase;color:#494550;margin-bottom:10px">Annual income</span>
+              <div style="position:relative">
+                <span style="position:absolute;left:16px;top:50%;transform:translateY(-50%);font:700 18px Manrope;color:#8a8594">$</span>
+                <input inputmode="numeric" placeholder="0" value="{{ incomeStr }}" onInput="{{ onIncome }}" style="width:100%;box-sizing:border-box;background:#f3f4f5;border:none;border-radius:14px;padding:15px 14px 15px 34px;font:700 19px Manrope;color:#040011;box-shadow:inset 0 2px 4px rgba(0,0,0,0.05);outline:none" />
+              </div>
+            </div>
+            <div>
+              <div onClick="{{ toggleDebtTip }}" onPointerEnter="{{ showDebtTip }}" onPointerLeave="{{ hideDebtTip }}" style="display:inline-flex;align-items:center;gap:7px;margin-bottom:10px;position:relative;cursor:pointer">
+                <span style="font:800 14px Manrope;letter-spacing:0.2em;text-transform:uppercase;color:#494550">Monthly debt</span>
+                <button type="button" tabindex="-1" aria-label="What counts as monthly debt" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:9999px;border:none;background:#d8d3e0;color:#4b3f63;font:800 12px Manrope;cursor:pointer;padding:0;line-height:1">i</button>
+                <sc-if value="{{ debtTip }}" hint-placeholder-val="{{ false }}">
+                  <span class="debt-tip m-tip" style="position:absolute;bottom:calc(100% + 12px);left:0;z-index:20;width:min(320px,78vw);background:#1a0b33;color:#ffffff;border-radius:16px;padding:18px 20px;font:600 15px/1.5 Manrope;letter-spacing:normal;text-transform:none;box-shadow:0 18px 40px -12px rgba(10,4,30,0.55)">Your recurring monthly debt payments, such as car loans, credit cards, and a mortgage. Including all of them gives a more realistic picture of what you can comfortably afford.<span class="debt-tip-arrow" style="position:absolute;top:100%;left:22px;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:10px solid #1a0b33"></span></span>
+                </sc-if>
+              </div>
+              <div style="position:relative">
+                <span style="position:absolute;left:16px;top:50%;transform:translateY(-50%);font:700 18px Manrope;color:#8a8594">$</span>
+                <input inputmode="numeric" placeholder="0" value="{{ debtStr }}" onInput="{{ onDebt }}" style="width:100%;box-sizing:border-box;background:#f3f4f5;border:none;border-radius:14px;padding:15px 14px 15px 34px;font:700 19px Manrope;color:#040011;box-shadow:inset 0 2px 4px rgba(0,0,0,0.05);outline:none" />
+              </div>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:8px;flex-wrap:wrap">
+              <span style="font:800 14px Manrope;letter-spacing:0.2em;text-transform:uppercase;color:#494550">Your desired monthly payment</span>
+              <span style="font:700 13px Manrope;color:#6a519a;white-space:nowrap">Your max: ${{ maxPayHint }}/mo</span>
+            </div>
+            <div style="position:relative">
+              <span style="position:absolute;left:18px;top:50%;transform:translateY(-50%);font:700 20px Manrope;color:#8a8594">$</span>
+              <input inputmode="numeric" placeholder="{{ maxPayHint }}" value="{{ targetStr }}" onInput="{{ onTarget }}" style="width:100%;box-sizing:border-box;background:#f3f4f5;border:none;border-radius:14px;padding:16px 16px 16px 36px;font:700 22px Manrope;color:#040011;box-shadow:inset 0 2px 4px rgba(0,0,0,0.05);outline:none" />
+            </div>
+            <span style="display:block;font:500 14px Manrope;color:#8a8594;margin-top:8px">Enter the monthly payment you are comfortable with, and we work back to a boat price. Leave it blank to use your maximum based on your income.</span>
+            <sc-if value="{{ overBudget }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;gap:10px;align-items:flex-start;margin-top:12px;background:#fdeceb;border:1px solid #f5c4bf;border-radius:12px;padding:12px 14px">
+                <span class="material-symbols-outlined" style="font-size:20px;color:#c0392b;flex:0 0 auto;margin-top:1px">warning</span>
+                <span style="font:600 13.5px Manrope;line-height:1.5;color:#8a2318">{{ overBudgetMsg }}</span>
+              </div>
+            </sc-if>
+          </div>
+          <div>
+            <span style="display:block;font:800 14px Manrope;letter-spacing:0.2em;text-transform:uppercase;color:#494550;margin-bottom:10px">Down payment</span>
+            <div style="display:flex;gap:8px">
+              <button type="button" onClick="{{ aDown10 }}" style="{{ ad10 }}">10%</button>
+              <button type="button" onClick="{{ aDown20 }}" style="{{ ad20 }}">20%</button>
+              <button type="button" onClick="{{ aDownOther }}" style="{{ adOther }}">Other</button>
+            </div>
+            <sc-if value="{{ aDownCustom }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;gap:8px;margin-top:10px">
+                <div style="display:flex;background:#eceef1;border-radius:12px;padding:4px;gap:4px;flex:0 0 auto">
+                  <button type="button" onClick="{{ aUnitPct }}" style="{{ auPct }}">%</button>
+                  <button type="button" onClick="{{ aUnitDollar }}" style="{{ auDollar }}">$</button>
+                </div>
+                <div style="position:relative;flex:1">
+                  <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);font:700 16px Manrope;color:#8a8594">{{ aDownPrefix }}</span>
+                  <input inputmode="decimal" placeholder="0" value="{{ aDownCustomStr }}" onInput="{{ onADownCustom }}" style="width:100%;box-sizing:border-box;background:#f3f4f5;border:none;border-radius:12px;padding:13px 14px 13px 40px;font:700 17px Manrope;color:#040011;box-shadow:inset 0 2px 4px rgba(0,0,0,0.05);outline:none" />
+                </div>
+              </div>
+              <span style="display:block;font:500 14px Manrope;color:#260754;font-weight:700;margin-top:8px">{{ aDownEcho }}</span>
+            </sc-if>
+          </div>
+          <div>
+            <span style="display:block;font:800 14px Manrope;letter-spacing:0.2em;text-transform:uppercase;color:#494550;margin-bottom:10px">Loan term</span>
+            <div style="display:flex;gap:8px">
+              <button type="button" onClick="{{ aTerm10 }}" style="{{ at10 }}">10 years</button>
+              <button type="button" onClick="{{ aTerm20 }}" style="{{ at20 }}">20 years</button>
+              <button type="button" onClick="{{ aTermOther }}" style="{{ atOther }}">Other</button>
+            </div>
+            <sc-if value="{{ aTermCustom }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:center;justify-content:space-between;background:#f3f4f5;border-radius:14px;padding:8px;box-shadow:inset 0 2px 4px rgba(0,0,0,0.05);margin-top:10px">
+                <button type="button" onClick="{{ aTermDown }}" style="width:44px;height:44px;border:none;background:#fff;border-radius:11px;font:700 22px Manrope;color:#260754;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.08)">&minus;</button>
+                <span style="font:700 18px Manrope;color:#040011">{{ aTermLabel }}</span>
+                <button type="button" onClick="{{ aTermUp }}" style="width:44px;height:44px;border:none;background:#fff;border-radius:11px;font:700 22px Manrope;color:#260754;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.08)">+</button>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showRefi }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:24px">
+          <div>
+            <span style="display:block;font:800 14px Manrope;letter-spacing:0.2em;text-transform:uppercase;color:#494550;margin-bottom:10px">Current loan balance</span>
+            <div style="position:relative">
+              <span style="position:absolute;left:18px;top:50%;transform:translateY(-50%);font:700 20px Manrope;color:#8a8594">$</span>
+              <input inputmode="numeric" placeholder="0" value="{{ balanceStr }}" onInput="{{ onBalance }}" style="width:100%;box-sizing:border-box;background:#f3f4f5;border:none;border-radius:14px;padding:16px 16px 16px 36px;font:700 22px Manrope;color:#040011;box-shadow:inset 0 2px 4px rgba(0,0,0,0.05);outline:none" />
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px">
+            <div>
+              <div onClick="{{ toggleCurRateTip }}" onPointerEnter="{{ showCurRateTip }}" onPointerLeave="{{ hideRateTip }}" style="display:inline-flex;align-items:center;gap:7px;margin-bottom:10px;position:relative;cursor:pointer">
+                <span style="font:800 14px Manrope;letter-spacing:0.2em;text-transform:uppercase;color:#494550">Current APR</span>
+                <button type="button" tabindex="-1" aria-label="What is APR" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:9999px;border:none;background:#d8d3e0;color:#4b3f63;font:800 12px Manrope;cursor:pointer;padding:0;line-height:1">i</button>
+                <sc-if value="{{ curRateTip }}" hint-placeholder-val="{{ false }}">
+                  <span class="debt-tip m-tip" style="position:absolute;bottom:calc(100% + 12px);left:0;z-index:20;width:min(320px,78vw);background:#1a0b33;color:#ffffff;border-radius:16px;padding:18px 20px;font:600 15px/1.5 Manrope;letter-spacing:normal;text-transform:none;box-shadow:0 18px 40px -12px rgba(10,4,30,0.55)">APR (annual percentage rate) is the yearly cost of your loan including interest and most fees, so it reflects what you actually pay. Enter the APR shown on your current loan statement.<span class="debt-tip-arrow" style="position:absolute;top:100%;left:22px;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:10px solid #1a0b33"></span></span>
+                </sc-if>
+              </div>
+              <div style="position:relative">
+                <input inputmode="decimal" placeholder="0" value="{{ curRateStr }}" onInput="{{ onCurRate }}" style="width:100%;box-sizing:border-box;background:#f3f4f5;border:none;border-radius:12px;padding:14px 42px 14px 14px;font:700 17px Manrope;color:#040011;box-shadow:inset 0 2px 4px rgba(0,0,0,0.05);outline:none" />
+                <span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font:700 16px Manrope;color:#8a8594">%</span>
+              </div>
+              <span style="display:block;font:500 14px Manrope;color:#8a8594;margin-top:6px">The APR on your existing loan.</span>
+            </div>
+            <div>
+              <div onClick="{{ toggleNewRateTip }}" onPointerEnter="{{ showNewRateTip }}" onPointerLeave="{{ hideRateTip }}" style="display:inline-flex;align-items:center;gap:7px;margin-bottom:10px;position:relative;cursor:pointer">
+                <span style="font:800 14px Manrope;letter-spacing:0.2em;text-transform:uppercase;color:#494550">New APR</span>
+                <button type="button" tabindex="-1" aria-label="What is APR" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:9999px;border:none;background:#d8d3e0;color:#4b3f63;font:800 12px Manrope;cursor:pointer;padding:0;line-height:1">i</button>
+                <sc-if value="{{ newRateTip }}" hint-placeholder-val="{{ false }}">
+                  <span class="debt-tip m-tip" style="position:absolute;bottom:calc(100% + 12px);left:0;z-index:20;width:min(320px,78vw);background:#1a0b33;color:#ffffff;border-radius:16px;padding:18px 20px;font:600 15px/1.5 Manrope;letter-spacing:normal;text-transform:none;box-shadow:0 18px 40px -12px rgba(10,4,30,0.55)">The APR you expect on the new loan, from a quote or offer. Comparing APR to APR is the accurate way to see whether refinancing lowers your cost.<span class="debt-tip-arrow" style="position:absolute;top:100%;left:22px;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:10px solid #1a0b33"></span></span>
+                </sc-if>
+              </div>
+              <div style="position:relative">
+                <input inputmode="decimal" placeholder="0" value="{{ newRateStr }}" onInput="{{ onNewRate }}" style="width:100%;box-sizing:border-box;background:#f3f4f5;border:none;border-radius:12px;padding:14px 42px 14px 14px;font:700 17px Manrope;color:#040011;box-shadow:inset 0 2px 4px rgba(0,0,0,0.05);outline:none" />
+                <span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font:700 16px Manrope;color:#8a8594">%</span>
+              </div>
+              <span style="display:block;font:500 14px Manrope;color:#8a8594;margin-top:6px">Rates start from 5.99% APR as of July 2026.</span>
+            </div>
+          </div>
+          <div>
+            <span style="display:block;font:800 14px Manrope;letter-spacing:0.2em;text-transform:uppercase;color:#494550;margin-bottom:10px">Years remaining</span>
+            <div style="display:flex;align-items:center;justify-content:space-between;background:#f3f4f5;border-radius:12px;padding:8px;box-shadow:inset 0 2px 4px rgba(0,0,0,0.05)">
+              <button type="button" onClick="{{ remDown }}" style="width:44px;height:44px;border:none;background:#fff;border-radius:11px;font:700 22px Manrope;color:#260754;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.08)">&minus;</button>
+              <span style="font:700 18px Manrope;color:#040011">{{ remTermLabel }}</span>
+              <button type="button" onClick="{{ remUp }}" style="width:44px;height:44px;border:none;background:#fff;border-radius:11px;font:700 22px Manrope;color:#260754;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.08)">+</button>
+            </div>
+          </div>
+          <div>
+            <span style="display:block;font:800 14px Manrope;letter-spacing:0.2em;text-transform:uppercase;color:#494550;margin-bottom:10px">Proposed new term</span>
+            <div style="display:flex;gap:8px">
+              <button type="button" onClick="{{ newTerm10 }}" style="{{ nt10 }}">10 years</button>
+              <button type="button" onClick="{{ newTerm20 }}" style="{{ nt20 }}">20 years</button>
+              <button type="button" onClick="{{ newTermOther }}" style="{{ ntOther }}">Other</button>
+            </div>
+            <sc-if value="{{ newTermCustom }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:center;justify-content:space-between;background:#f3f4f5;border-radius:14px;padding:8px;box-shadow:inset 0 2px 4px rgba(0,0,0,0.05);margin-top:10px">
+                <button type="button" onClick="{{ newDown }}" style="width:44px;height:44px;border:none;background:#fff;border-radius:11px;font:700 22px Manrope;color:#260754;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.08)">&minus;</button>
+                <span style="font:700 18px Manrope;color:#040011">{{ newTermLabel }}</span>
+                <button type="button" onClick="{{ newUp }}" style="width:44px;height:44px;border:none;background:#fff;border-radius:11px;font:700 22px Manrope;color:#260754;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.08)">+</button>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showLearn }}" hint-placeholder-val="{{ false }}">
+        <a href="{{ learnHref }}" style="margin-top:24px;padding-top:18px;border-top:1px solid #e2e8f0;font:700 14px Manrope;color:#6a519a;text-decoration:none;display:flex;align-items:center;gap:6px" style-hover="color:#260754">{{ learnLabel }}<span class="material-symbols-outlined" style="font-size:16px">arrow_forward</span></a>
+      </sc-if>
+    </div>
+
+    <div style="background:linear-gradient(160deg,#260754 0%,#150330 100%);color:#ffffff;border-radius:24px;padding:clamp(22px,3.5vw,38px);display:flex;flex-direction:column;box-shadow:0 24px 50px -18px rgba(38,7,84,0.45);container-type:inline-size">
+      <span style="font:800 14px Manrope;letter-spacing:0.2em;text-transform:uppercase;color:#cfc1e0;opacity:0.85;margin-bottom:8px">{{ resultKicker }}</span>
+      <span style="font:700 15px Manrope;color:#ffffff;margin-bottom:14px">{{ resultLabel }}</span>
+      <div style="font:800 {{ resultValueFont }} Manrope;letter-spacing:-0.02em;line-height:1.05;color:#ffffff;white-space:nowrap">{{ resultValue }}</div>
+      <sc-if value="{{ heroDelta }}" hint-placeholder-val="{{ false }}">
+        <span style="display:inline-flex;align-items:center;gap:4px;align-self:flex-start;margin-top:12px;background:{{ heroDeltaBg }};color:{{ heroDeltaColor }};border-radius:9999px;padding:6px 12px;font:700 14px Manrope">
+          <span class="material-symbols-outlined" style="font-size:17px;font-variation-settings:'FILL' 1">{{ heroDeltaArrow }}</span>{{ heroDelta }}
+        </span>
+      </sc-if>
+      <sc-if value="{{ showRateIllustration }}" hint-placeholder-val="{{ true }}">
+        <p style="font:500 14px Manrope;line-height:1.5;color:#cfc1e0;margin:14px 0 0">Estimates use a 6.5 percent annual rate for illustration. Your actual rate is set by your lender.</p>
+      </sc-if>
+      <sc-if value="{{ showRefi }}" hint-placeholder-val="{{ false }}">
+        <p style="font:500 14px Manrope;line-height:1.5;color:#cfc1e0;margin:14px 0 0">Estimates use the current and proposed rates you enter. Your actual rate is set by a lender.</p>
+      </sc-if>
+      <sc-if value="{{ rateNote }}" hint-placeholder-val="{{ false }}">
+        <p style="font:500 12px Manrope;line-height:1.5;color:#cfc1e0;opacity:0.85;margin:8px 0 0">{{ rateNote }}</p>
+      </sc-if>
+
+      <div style="margin-top:22px;padding-top:22px;border-top:1px solid rgba(255,255,255,0.14);display:flex;flex-direction:column;gap:14px">
+        <sc-for list="{{ rows }}" as="row" hint-placeholder-count="2">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px">
+            <span style="font:500 14px Manrope;color:rgba(255,255,255,0.7)">{{ row.label }}</span>
+            <span style="font:700 16px Manrope;color:{{ row.color }};text-align:right;display:inline-flex;align-items:center;gap:4px">
+              <sc-if value="{{ row.arrow }}" hint-placeholder-val="{{ false }}"><span class="material-symbols-outlined" style="font-size:18px;font-variation-settings:'FILL' 1">{{ row.arrow }}</span></sc-if>
+              {{ row.value }}
+            </span>
+          </div>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ cbBelowMin }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:26px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:18px;padding:16px 20px">
+          <button type="button" onClick="{{ toggleCbMin }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:none;border:none;cursor:pointer;padding:4px 0;text-align:left">
+            <span style="font:800 14px Manrope;letter-spacing:0.14em;text-transform:uppercase;color:#cfc1e0">Your cash back amount</span>
+            <span class="material-symbols-outlined" style="font-size:22px;color:#cfc1e0;transition:transform .25s ease;transform:{{ cbMinChevron }}">expand_more</span>
+          </button>
+          <sc-if value="{{ cbMinOpen }}" hint-placeholder-val="{{ false }}">
+            <span style="display:block;font:500 15px Manrope;line-height:1.55;color:#cfc1e0;margin-top:12px">{{ cbMinNote }}</span>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ cbRevealed }}" hint-placeholder-val="{{ true }}">
+        <div style="margin-top:26px;display:flex;flex-direction:column;gap:20px">
+          <sc-if value="{{ showCashPanel }}" hint-placeholder-val="{{ true }}">
+          <div style="background:rgba(134,239,172,0.12);border:1px solid rgba(134,239,172,0.35);border-radius:18px;padding:20px">
+            <span style="display:block;font:800 14px Manrope;letter-spacing:0.14em;text-transform:uppercase;color:#86efac;margin-bottom:8px">Your cash back amount</span>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <span onClick="{{ toggleCbTip }}" onPointerEnter="{{ showCbTip }}" onPointerLeave="{{ hideCbTip }}" style="position:relative;display:inline-flex;align-items:center;gap:10px;cursor:pointer">
+                <span style="font:800 clamp(36px,5vw,44px) Manrope;letter-spacing:-0.02em;color:#ffffff;line-height:1">{{ cashBackValue }}</span>
+                <span class="material-symbols-outlined" style="font-size:20px;color:#86efac">info</span>
+                <sc-if value="{{ cbTipOpen }}" hint-placeholder-val="{{ false }}">
+                  <span class="m-tip" style="position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:200px;background:#1a0b33;border:1px solid rgba(134,239,172,0.35);border-radius:10px;padding:10px 12px;font:500 13px Manrope;line-height:1.5;color:#e9dff5;box-shadow:0 8px 24px rgba(0,0,0,0.4);z-index:10">Paid to you at closing. Final amount is determined by your financed amount.</span>
+                </sc-if>
+              </span>
+              <sc-if value="{{ emailPrompt }}" hint-placeholder-val="{{ true }}">
+                <button type="button" onClick="{{ openEmailForm }}" style="margin-left:auto;display:flex;align-items:center;gap:8px;background:#ffffff;color:#260754;border:none;border-radius:12px;padding:13px 20px;font:800 14px Manrope;cursor:pointer;text-transform:capitalize"><span class="material-symbols-outlined" style="font-size:20px">mail</span>Email me this offer</button>
+              </sc-if>
+            </div>
+
+            <sc-if value="{{ emailExpanded }}" hint-placeholder-val="{{ false }}">
+            <div style="border-top:1px solid rgba(134,239,172,0.25);margin-top:18px;padding-top:18px">
+              <sc-if value="{{ emailSent }}" hint-placeholder-val="{{ false }}">
+                <span style="display:flex;align-items:flex-start;gap:8px;font:700 14px Manrope;line-height:1.5;color:#86efac"><span class="material-symbols-outlined" style="font-size:20px;flex:0 0 auto">check_circle</span><span>Sent to {{ emailStr }}. Valid for 6 months.</span></span>
+              </sc-if>
+              <sc-if value="{{ emailForm }}" hint-placeholder-val="{{ true }}">
+                <span style="display:block;font:600 14px Manrope;line-height:1.5;color:#cfc1e0;margin-bottom:12px">Email this offer to yourself. Valid for 6 months.</span>
+                <div style="display:flex;flex-wrap:wrap;gap:10px">
+                  <input type="email" inputmode="email" placeholder="you@email.com" value="{{ emailStr }}" onInput="{{ onEmail }}" style="flex:1 1 200px;min-width:0;box-sizing:border-box;background:#ffffff;border:none;border-radius:12px;padding:15px 16px;font:600 15px Manrope;color:#040011;outline:none" />
+                  <button type="button" onClick="{{ submit }}" style="flex:0 0 auto;background:#ffffff;color:#260754;border:none;border-radius:12px;padding:15px 22px;font:800 15px Manrope;cursor:pointer;text-transform:capitalize">Email me</button>
+                </div>
+                <sc-if value="{{ emailError }}" hint-placeholder-val="{{ false }}">
+                  <span style="display:block;font:600 14px Manrope;color:#ffb4a8;margin-top:10px">Enter a valid email address.</span>
+                </sc-if>
+              </sc-if>
+            </div>
+            </sc-if>
+          </div>
+          </sc-if>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <sc-for list="{{ ctaList }}" as="cta" hint-placeholder-count="1">
+              <a href="{{ cta.href }}" target="{{ cta.target }}" rel="noopener" style="{{ cta.style }}">{{ cta.label }}</a>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:640},&quot;mode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;hub&quot;,&quot;loan&quot;,&quot;affordability&quot;,&quot;refinance&quot;],&quot;default&quot;:&quot;hub&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = {
+    tab: 'loan',
+    price: '', term: 20, termMode: '20',
+    downMode: '20', downUnit: 'pct', downCustom: '20',
+    income: '', debt: '', target: '', aTerm: 20, aTermMode: '20',
+    aDownMode: '20', aDownUnit: 'pct', aDownCustom: '20',
+    loanRate: 6.5,
+    balance: '', curRate: '', remTerm: 12, newTerm: 20, newTermMode: '20', newRate: '',
+    email: '', revealed: false, emailError: false, sent: false, debtTip: false, curRateTip: false, newRateTip: false, cbMinOpen: false, cbTip: false, emailOpen: false,
+  };
+
+  RATE = 0.065;
+
+  // Only honor hover show/hide on devices that actually hover. On touch, a tap
+  // synthesizes mouseenter + click, which would open then immediately toggle the
+  // tip shut; gating hover on (hover: hover) leaves tap-to-toggle working cleanly.
+  canHover() {
+    return typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(hover: hover)').matches;
+  }
+
+  // Only honor hover show/hide for a real mouse pointer. On touch/pen, pointerenter
+  // reports a non-mouse type, so we ignore it and let the click handler toggle the
+  // tip. This avoids the tap-opens-then-click-closes conflict on hybrid devices that
+  // report (hover: hover) yet are being tapped.
+  isMouse(e) {
+    return e && e.pointerType ? e.pointerType === 'mouse' : this.canHover();
+  }
+
+  // Input fields carried across pages (hub tabs and the standalone calculator pages)
+  // so a number typed on one page is prefilled everywhere. UI toggles/email are excluded.
+  PERSIST_KEYS = [
+    'price', 'term', 'termMode', 'downMode', 'downUnit', 'downCustom', 'loanRate',
+    'income', 'debt', 'target', 'aTerm', 'aTermMode', 'aDownMode', 'aDownUnit', 'aDownCustom',
+    'balance', 'curRate', 'remTerm', 'newTerm', 'newTermMode', 'newRate',
+  ];
+  PERSIST_STORE = 'ef_calc_inputs';
+
+  persist(merged) {
+    try {
+      const out = {};
+      this.PERSIST_KEYS.forEach((k) => { out[k] = merged[k]; });
+      localStorage.setItem(this.PERSIST_STORE, JSON.stringify(out));
+    } catch (e) {}
+  }
+
+  componentDidMount() {
+    try {
+      const raw = localStorage.getItem(this.PERSIST_STORE);
+      if (raw) {
+        const saved = JSON.parse(raw);
+        const patch = {};
+        this.PERSIST_KEYS.forEach((k) => {
+          if (saved[k] !== undefined && saved[k] !== null && saved[k] !== '') patch[k] = saved[k];
+        });
+        if (Object.keys(patch).length) this.setState(patch);
+      }
+    } catch (e) {}
+    try {
+      const savedEmail = localStorage.getItem('ef_cashback_email') || '';
+      if (localStorage.getItem('ef_cashback_sent') === '1') {
+        this.setState({ sent: true, email: savedEmail });
+      } else if (savedEmail) {
+        this.setState({ email: savedEmail });
+      }
+    } catch (e) {}
+  }
+
+  track(event, props) {
+    try {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({ event: event, calculator: this.calc }, props || {}));
+    } catch (e) {}
+  }
+
+  get calc() {
+    const m = this.props.mode || 'hub';
+    return m === 'hub' ? this.state.tab : m;
+  }
+
+  money(n) { return '$' + Math.max(0, Math.round(n)).toLocaleString('en-US'); }
+  grp(n) { return Math.max(0, Math.round(n)).toLocaleString('en-US'); }
+
+  pmt(principal, annualRate, years) {
+    const r = annualRate / 12, n = years * 12;
+    if (r === 0) return principal / n;
+    return principal * r / (1 - Math.pow(1 + r, -n));
+  }
+
+  digits(v) { const n = parseInt(String(v).replace(/[^0-9]/g, ''), 10); return isNaN(n) ? 0 : n; }
+
+  // Parse a possibly-formatted string to a number (keeps decimals)
+  num(v) { const n = parseFloat(String(v).replace(/[^0-9.]/g, '')); return isNaN(n) ? 0 : n; }
+
+  // Format raw typed input: group the integer part, preserve a decimal the user is typing
+  fmt(v) {
+    let str = String(v).replace(/[^0-9.]/g, '');
+    const i = str.indexOf('.');
+    if (i >= 0) str = str.slice(0, i + 1) + str.slice(i + 1).replace(/\./g, '');
+    let [a, b] = str.split('.');
+    a = a.replace(/^0+(?=\d)/, '');
+    const ga = a === '' ? (b !== undefined ? '0' : '') : Number(a).toLocaleString('en-US');
+    return b !== undefined ? ga + '.' + b : ga;
+  }
+
+  set(patch) {
+    this.setState(patch);
+    if (patch && this.PERSIST_KEYS.some((k) => k in patch)) this.persist(Object.assign({}, this.state, patch));
+  }
+
+  renderVals() {
+    const s = this.state, calc = this.calc, R = this.RATE;
+    const showTabs = (this.props.mode || 'hub') === 'hub';
+    const tabBase = 'position:relative;z-index:1;flex:1;border:none;background:transparent;border-radius:8px;padding:11px 8px;font:700 14px Manrope;cursor:pointer;transition:color .3s';
+    const tabOn = tabBase + ';color:#fff';
+    const tabOff = tabBase + ';color:#494550';
+    const tabIdx = calc === 'affordability' ? 1 : (calc === 'refinance' ? 2 : 0);
+    const tabBlob = 'position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px) / 3);border-radius:8px;background:#260754;box-shadow:0 6px 16px -4px rgba(38,7,84,0.45);transition:transform .38s cubic-bezier(0.22,1,0.36,1);transform:translateX(' + (tabIdx * 100) + '%)';
+    const chip = (on) => 'flex:1;border-radius:12px;padding:13px 8px;font:700 14px Manrope;cursor:pointer;transition:all .2s;' + (on ? 'background:#260754;color:#fff;border:2px solid #260754' : 'background:#fff;color:#494550;border:2px solid #e2e8f0');
+    const unit = (on) => 'width:40px;height:100%;min-height:38px;border:none;border-radius:9px;font:800 15px Manrope;cursor:pointer;transition:all .2s;' + (on ? 'background:#260754;color:#fff' : 'background:transparent;color:#494550');
+
+    const v = {
+      showTabs,
+      tabBlob,
+      tabLoan: calc === 'loan' ? tabOn : tabOff,
+      tabAff: calc === 'affordability' ? tabOn : tabOff,
+      tabRefi: calc === 'refinance' ? tabOn : tabOff,
+      pickLoan: () => this.set({ tab: 'loan' }),
+      pickAff: () => this.set({ tab: 'affordability' }),
+      pickRefi: () => this.set({ tab: 'refinance' }),
+      showLoan: calc === 'loan',
+      showAff: calc === 'affordability',
+      showRefi: calc === 'refinance',
+      emailError: s.emailError,
+      emailStr: s.email,
+      emailSent: s.sent,
+      emailUnsent: !s.sent,
+      emailPrompt: !s.sent && !s.emailOpen,
+      emailForm: !s.sent && s.emailOpen,
+      emailExpanded: s.sent || s.emailOpen,
+      openEmailForm: () => this.set({ emailOpen: true }),
+      onEmail: (e) => this.set({ email: e.target.value, emailError: false }),
+      submit: () => {
+        if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s.email)) {
+          try {
+            localStorage.setItem('ef_cashback_sent', '1');
+            localStorage.setItem('ef_cashback_email', s.email);
+          } catch (e) {}
+          this.track('Cash Back Offer Emailed');
+          this.set({ sent: true, emailError: false });
+        } else {
+          this.set({ emailError: true });
+        }
+      },
+      prequalHref: 'Boat Prequalification.dc.html',
+      showBoats: calc === 'affordability',
+      showBreakdown: calc === 'refinance',
+    };
+
+    // LOAN: effective down payment percent from chips / custom % or $
+    const priceN = this.num(s.price), downCustomN = this.num(s.downCustom);
+    let effDownPct;
+    if (s.downMode === '10') effDownPct = 10;
+    else if (s.downMode === '20') effDownPct = 20;
+    else if (s.downUnit === 'dollar') effDownPct = priceN > 0 ? (downCustomN / priceN) * 100 : 0;
+    else effDownPct = downCustomN;
+    effDownPct = Math.min(100, Math.max(0, effDownPct));
+    const loanAmt = priceN * (1 - effDownPct / 100);
+    const loanMonthly = this.pmt(loanAmt, s.loanRate / 100, s.term);
+    const loanInterest = loanMonthly * s.term * 12 - loanAmt;
+    // AFFORDABILITY (DTI-capacity model, disclosed 6.5% illustration rate)
+    const incomeN = this.num(s.income), debtN = this.num(s.debt), targetN = this.num(s.target);
+    const aN = s.aTerm * 12, aR = R / 12;
+    const DTI = 0.43;
+    const maxObligation = incomeN / 12 * DTI;
+    const maxBoatPayment = Math.max(0, maxObligation - debtN);
+    // Desired monthly payment drives purchase power directly (Purchase Power = A(1-(1+r)^-n)/r + D).
+    // Income is used only as an advisory DTI check below, not as a hard cap. Blank falls back to income capacity.
+    const usedPayment = targetN > 0 ? targetN : maxBoatPayment;
+    const aPrincipal = usedPayment > 0 ? (aR > 0 ? usedPayment * (1 - Math.pow(1 + aR, -aN)) / aR : usedPayment * aN) : 0;
+    const aDownCustomN = this.num(s.aDownCustom);
+    let aEffPct, aPrice;
+    if (s.aDownMode === '10') aEffPct = 10;
+    else if (s.aDownMode === '20') aEffPct = 20;
+    else if (s.aDownUnit === 'dollar') { aPrice = aPrincipal + aDownCustomN; aEffPct = aPrice > 0 ? (aDownCustomN / aPrice) * 100 : 0; }
+    else aEffPct = Math.min(99, Math.max(0, aDownCustomN));
+    if (aPrice === undefined) aPrice = aEffPct < 100 ? aPrincipal / (1 - aEffPct / 100) : aPrincipal;
+    const aDownDollars = Math.max(0, aPrice - aPrincipal);
+    // REFINANCE
+    const balanceN = this.num(s.balance), curRateN = this.num(s.curRate), newRateN = this.num(s.newRate);
+    const refiReady = balanceN > 0 && curRateN > 0 && newRateN > 0;
+    const curMonthly = (balanceN > 0 && curRateN > 0) ? this.pmt(balanceN, curRateN / 100, s.remTerm) : 0;
+    const newMonthly = (balanceN > 0 && newRateN > 0) ? this.pmt(balanceN, newRateN / 100, s.newTerm) : 0;
+    const monthlyDelta = refiReady ? curMonthly - newMonthly : 0;
+    const curInterest = curMonthly * s.remTerm * 12 - balanceN;
+    const newInterest = newMonthly * s.newTerm * 12 - balanceN;
+    const interestSaved = curInterest - newInterest;
+
+    Object.assign(v, {
+      priceStr: s.price,
+      onPrice: (e) => this.set({ price: this.fmt(e.target.value) }),
+      d10: chip(s.downMode === '10'), d20: chip(s.downMode === '20'), dOther: chip(s.downMode === 'other'),
+      down10: () => this.set({ downMode: '10' }),
+      down20: () => this.set({ downMode: '20' }),
+      downOther: () => this.set({ downMode: 'other' }),
+      downCustom: s.downMode === 'other',
+      uPct: unit(s.downUnit === 'pct'), uDollar: unit(s.downUnit === 'dollar'),
+      unitPct: () => this.set({ downUnit: 'pct', downCustom: '20' }),
+      unitDollar: () => this.set({ downUnit: 'dollar', downCustom: this.fmt(String(Math.round(priceN * 0.2))) }),
+      downPrefix: s.downUnit === 'dollar' ? '$' : '%',
+      downCustomStr: s.downCustom,
+      onDownCustom: (e) => this.set({ downCustom: this.fmt(e.target.value) }),
+      downEcho: s.downUnit === 'dollar'
+        ? (this.money(downCustomN) + ' is ' + effDownPct.toFixed(1).replace(/\.0$/, '') + ' percent down')
+        : (effDownPct + ' percent is ' + this.money(priceN * effDownPct / 100) + ' down'),
+      termLabel: s.term + ' years',
+      termUp: () => this.set({ term: Math.min(20, s.term + 1) }),
+      termDown: () => this.set({ term: Math.max(5, s.term - 1) }),
+      t10: chip(s.termMode === '10'), t20: chip(s.termMode === '20'), tOther: chip(s.termMode === 'other'),
+      term10: () => this.set({ termMode: '10', term: 10 }),
+      term20: () => this.set({ termMode: '20', term: 20 }),
+      termOther: () => this.set({ termMode: 'other' }),
+      termCustom: s.termMode === 'other',
+      loanRateLabel: s.loanRate.toFixed(2) + '%',
+      rateUp: () => this.set({ loanRate: Math.min(12, Math.round((s.loanRate + 0.25) * 100) / 100) }),
+      rateDown: () => this.set({ loanRate: Math.max(5.99, Math.round((s.loanRate - 0.25) * 100) / 100) }),
+
+      incomeStr: s.income,
+      onIncome: (e) => this.set({ income: this.fmt(e.target.value) }),
+      debtStr: s.debt,
+      onDebt: (e) => this.set({ debt: this.fmt(e.target.value) }),
+      targetStr: s.target,
+      onTarget: (e) => this.set({ target: this.fmt(e.target.value) }),
+      maxPayHint: this.grp(maxBoatPayment),
+      overBudget: incomeN > 0 && targetN > 0 && maxBoatPayment > 0 && targetN > maxBoatPayment,
+      overBudgetMsg: '$' + this.grp(targetN) + '/mo is above your estimated max of $' + this.grp(maxBoatPayment) + '/mo. Lenders generally cap payments near 43% of monthly income after existing debt, so this amount may exceed what a bank would approve.',
+      debtTip: s.debtTip,
+      toggleDebtTip: () => this.set({ debtTip: !s.debtTip }),
+      toggleCbMin: () => this.set({ cbMinOpen: !s.cbMinOpen }),
+      showDebtTip: (e) => { if (this.isMouse(e)) this.set({ debtTip: true }); },
+      hideDebtTip: (e) => { if (this.isMouse(e)) this.set({ debtTip: false }); },
+      curRateTip: s.curRateTip,
+      newRateTip: s.newRateTip,
+      toggleCurRateTip: () => this.set({ curRateTip: !s.curRateTip, newRateTip: false }),
+      toggleNewRateTip: () => this.set({ newRateTip: !s.newRateTip, curRateTip: false }),
+      showCurRateTip: (e) => { if (this.isMouse(e)) this.set({ curRateTip: true }); },
+      showNewRateTip: (e) => { if (this.isMouse(e)) this.set({ newRateTip: true }); },
+      hideRateTip: (e) => { if (this.isMouse(e)) this.set({ curRateTip: false, newRateTip: false }); },
+      cbTipOpen: s.cbTip,
+      toggleCbTip: () => this.set({ cbTip: !s.cbTip }),
+      showCbTip: (e) => { if (this.isMouse(e)) this.set({ cbTip: true }); },
+      hideCbTip: (e) => { if (this.isMouse(e)) this.set({ cbTip: false }); },
+      ad10: chip(s.aDownMode === '10'), ad20: chip(s.aDownMode === '20'), adOther: chip(s.aDownMode === 'other'),
+      aDown10: () => this.set({ aDownMode: '10' }),
+      aDown20: () => this.set({ aDownMode: '20' }),
+      aDownOther: () => this.set({ aDownMode: 'other' }),
+      aDownCustom: s.aDownMode === 'other',
+      auPct: unit(s.aDownUnit === 'pct'), auDollar: unit(s.aDownUnit === 'dollar'),
+      aUnitPct: () => this.set({ aDownUnit: 'pct', aDownCustom: '20' }),
+      aUnitDollar: () => this.set({ aDownUnit: 'dollar', aDownCustom: this.fmt(String(Math.round(aPrincipal * 0.25))) }),
+      aDownPrefix: s.aDownUnit === 'dollar' ? '$' : '%',
+      aDownCustomStr: s.aDownCustom,
+      onADownCustom: (e) => this.set({ aDownCustom: this.fmt(e.target.value) }),
+      aDownEcho: s.aDownUnit === 'dollar'
+        ? (this.money(aDownCustomN) + ' is ' + aEffPct.toFixed(1).replace(/\.0$/, '') + ' percent down')
+        : (aEffPct.toFixed(1).replace(/\.0$/, '') + ' percent is ' + this.money(aDownDollars) + ' down'),
+      aTermLabel: s.aTerm + ' years',
+      aTermUp: () => this.set({ aTerm: Math.min(20, s.aTerm + 1) }),
+      aTermDown: () => this.set({ aTerm: Math.max(5, s.aTerm - 1) }),
+      at10: chip(s.aTermMode === '10'), at20: chip(s.aTermMode === '20'), atOther: chip(s.aTermMode === 'other'),
+      aTerm10: () => this.set({ aTermMode: '10', aTerm: 10 }),
+      aTerm20: () => this.set({ aTermMode: '20', aTerm: 20 }),
+      aTermOther: () => this.set({ aTermMode: 'other' }),
+      aTermCustom: s.aTermMode === 'other',
+
+      balanceStr: s.balance,
+      onBalance: (e) => this.set({ balance: this.fmt(e.target.value) }),
+      curRateStr: s.curRate,
+      onCurRate: (e) => this.set({ curRate: this.fmt(e.target.value) }),
+      newRateStr: s.newRate,
+      onNewRate: (e) => this.set({ newRate: this.fmt(e.target.value) }),
+      remTermLabel: s.remTerm + ' yr',
+      remUp: () => this.set({ remTerm: Math.min(20, s.remTerm + 1) }),
+      remDown: () => this.set({ remTerm: Math.max(1, s.remTerm - 1) }),
+      newTermLabel: s.newTerm + ' years',
+      newUp: () => this.set({ newTerm: Math.min(20, s.newTerm + 1) }),
+      newDown: () => this.set({ newTerm: Math.max(5, s.newTerm - 1) }),
+      nt10: chip(s.newTermMode === '10'), nt20: chip(s.newTermMode === '20'), ntOther: chip(s.newTermMode === 'other'),
+      newTerm10: () => this.set({ newTermMode: '10', newTerm: 10 }),
+      newTerm20: () => this.set({ newTermMode: '20', newTerm: 20 }),
+      newTermOther: () => this.set({ newTermMode: 'other' }),
+      newTermCustom: s.newTermMode === 'other',
+    });
+
+    // DTI note (annual income model)
+    const dtiActive = s.income > 0;
+    let dtiNote = '', dtiColor = '#8a8594';
+    if (dtiActive) {
+      const monthlyIncome = s.income / 12;
+      const dti = monthlyIncome > 0 ? (debtN + usedPayment) / monthlyIncome : 0;
+      const pct = Math.round(dti * 100);
+      if (usedPayment <= 0) { dtiNote = 'Your existing debt uses your full capacity at the 43 percent limit. Lower your monthly debt or add income to support a boat payment.'; dtiColor = '#ba1a1a'; }
+      else if (dti <= 0.35) { dtiNote = 'Debt-to-income of ' + pct + ' percent, including the boat payment. This sits inside a healthy range.'; dtiColor = '#2e7d32'; }
+      else if (dti <= 0.43) { dtiNote = 'Debt-to-income of ' + pct + ' percent, including the boat payment, at the 43 percent capacity limit.'; dtiColor = '#b8860b'; }
+      else { dtiNote = 'Debt-to-income of ' + pct + ' percent, including the boat payment. This is above the 43 percent lenders typically look for, so consider a lower payment.'; dtiColor = '#ba1a1a'; }
+    }
+    v.showDti = dtiActive; v.dtiNote = dtiNote; v.dtiColor = dtiColor;
+
+    // Result panel + rows + cash back per calc
+    let cashBase = loanAmt;
+    if (calc === 'loan') {
+      v.resultKicker = 'Boat loan calculator';
+      v.resultLabel = 'Estimated monthly payment';
+      v.resultValue = this.money(loanMonthly);
+      v.rows = [
+        { label: 'Boat purchase price', value: this.money(priceN) },
+        { label: 'Down payment', value: this.money(priceN * effDownPct / 100) + ' (' + (Math.round(effDownPct * 10) / 10) + '%)' },
+        { label: 'Total loan amount', value: this.money(loanAmt) },
+      ];
+      v.unlockExtra = '';
+      cashBase = loanAmt;
+    } else if (calc === 'affordability') {
+      v.resultKicker = 'How much boat can I afford';
+      v.resultLabel = 'Estimated boat price based on your inputs';
+      v.resultValue = this.money(aPrice);
+      v.rows = [
+        { label: 'Supported monthly payment', value: this.money(usedPayment) },
+        { label: 'Down payment', value: this.money(aDownDollars) + ' (' + (Math.round(aEffPct * 10) / 10) + '%)' },
+        { label: 'Estimated loan amount', value: this.money(aPrincipal) },
+      ];
+      v.unlockExtra = ', plus boats in your budget';
+      cashBase = aPrincipal;
+      const band = [0.88, 0.98, 1.06];
+      const names = ['Coastal Cruiser 34', 'Open Bow Runabout 28', 'Cabin Trawler 41'];
+      const lens = ['34 ft · 2021', '28 ft · 2023', '41 ft · 2019'];
+      v.boats = band.map((f, i) => ({ name: names[i], meta: lens[i], price: this.money(aPrice * f) }));
+    } else {
+      v.resultKicker = 'Boat loan refinance';
+      v.resultLabel = 'New estimated monthly payment';
+      v.resultValue = this.money(newMonthly);
+      const dir = monthlyDelta > 0
+        ? 'Lower by ' + this.money(monthlyDelta)
+        : (monthlyDelta < 0 ? 'Higher by ' + this.money(-monthlyDelta) : 'No change');
+      const annualDelta = monthlyDelta * 12;
+      const dirYear = monthlyDelta > 0 ? 'Lower by ' + this.money(annualDelta) : (monthlyDelta < 0 ? 'Higher by ' + this.money(-annualDelta) : 'No change');
+      const dirLife = interestSaved > 0 ? 'Lower by ' + this.money(interestSaved) : (interestSaved < 0 ? 'Higher by ' + this.money(-interestSaved) : 'No change');
+      const GOOD = '#86efac', BAD = '#ffb4a8';
+      const tone = (positive) => positive > 0 ? { color: GOOD, arrow: 'arrow_downward' } : (positive < 0 ? { color: BAD, arrow: 'arrow_upward' } : {});
+      if (monthlyDelta > 0) { v.heroDelta = this.money(monthlyDelta) + ' lower per month'; v.heroDeltaArrow = 'arrow_downward'; v.heroDeltaColor = '#0b3d1e'; v.heroDeltaBg = '#86efac'; }
+      else if (monthlyDelta < 0) { v.heroDelta = this.money(-monthlyDelta) + ' higher per month'; v.heroDeltaArrow = 'arrow_upward'; v.heroDeltaColor = '#5c1a12'; v.heroDeltaBg = '#ffb4a8'; }
+      else { v.heroDelta = ''; }
+      v.rows = refiReady ? [
+        { label: 'Your current monthly payment', value: this.money(curMonthly) },
+        Object.assign({ label: 'Total monthly savings', value: dir }, tone(monthlyDelta)),
+        Object.assign({ label: 'Total annual savings', value: dirYear }, tone(monthlyDelta)),
+      ] : [
+        { label: 'Your current monthly payment', value: 'Not yet calculated' },
+        { label: 'Monthly savings', value: 'Enter balance and both rates' },
+      ];
+      v.unlockExtra = ', plus your full savings breakdown';
+      cashBase = balanceN;
+    }
+
+    v.rows = (v.rows || []).map((r) => Object.assign({ color: '#ffffff', arrow: '' }, r));
+    if (v.heroDelta === undefined) v.heroDelta = '';
+    v.showRateIllustration = calc === 'affordability';
+    v.rateNote = (calc === 'affordability' || calc === 'refinance')
+      ? 'Rates start from 5.99% APR as of July 2026. The average rate for boat buyers through YachtWay EasyFund today is 7.2 to 8.5 percent.'
+      : '';
+    // Cash back: 0.3% of loan amount, capped at $5,000. Exact figure enters the DOM only on reveal.
+    const realCash = Math.min(0.003 * cashBase, 5000);
+    const capped = 0.003 * cashBase > 5000;
+    v.cashBackValue = this.money(realCash);
+    v.cbPlaceholder = this.money(realCash).replace(/[0-9]/g, () => String(Math.floor(Math.random() * 10))); // same digit count, scrambled digits
+    v.cbBelowMin = cashBase < 50000;
+    v.cbRevealed = !v.cbBelowMin;
+    // Cash back applies to refinancing too, based on the balance being refinanced.
+    // Gate all refinance result UI on inputs being complete; respect the $50k minimum.
+    v.showCashPanel = v.cbRevealed;
+    if (calc === 'refinance') { v.cbBelowMin = refiReady && cashBase < 50000; v.cbRevealed = refiReady; v.showCashPanel = refiReady && cashBase >= 50000; }
+    v.showBoats = calc === 'affordability' && !v.cbBelowMin;
+    v.showBreakdown = calc === 'refinance' && !v.cbBelowMin;
+    v.cbMinNote = calc === 'affordability'
+      ? 'Your implied loan amount is under the $50,000 EasyFund minimum, so a cash back amount does not apply yet. Cash back applies to loans of $50,000 or more.'
+      : 'This is under the $50,000 EasyFund minimum, so a cash back amount does not apply yet. Cash back applies to loans of $50,000 or more.';
+    v.cbMinOpen = s.cbMinOpen;
+    v.cbMinChevron = s.cbMinOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+    v.cbCapNote = capped ? 'Cash back is capped at $5,000.' : 'Cash back applies to loans of $50,000 or more.';
+
+    // Size the hero figure off the panel width (container units), capped per digit-count so
+    // long numbers always keep padding even when the panel is narrow.
+    const rvLen = (v.resultValue || '').length;
+    const rvMax = rvLen >= 12 ? 32 : rvLen === 11 ? 36 : rvLen === 10 ? 42 : rvLen === 9 ? 52 : 64;
+    v.resultValueFont = 'clamp(26px, 16cqw, ' + rvMax + 'px)';
+
+    const ctaPrimary = 'flex:1 1 160px;text-align:center;background:#ffffff;color:#260754;border-radius:12px;padding:15px 16px;font:800 14px Manrope;text-transform:capitalize;text-decoration:none';
+    const ctaSecondary = 'flex:1 1 160px;text-align:center;background:rgba(255,255,255,0.12);color:#ffffff;border:1px solid rgba(255,255,255,0.3);border-radius:12px;padding:15px 16px;font:800 14px Manrope;text-transform:capitalize;text-decoration:none';
+    if (calc === 'affordability') {
+      v.ctaList = [
+        { label: 'See boats in my budget', href: 'https://www.yachtway.com', style: ctaPrimary, target: '_blank' },
+        { label: 'Get pre-qualified', href: v.prequalHref, style: ctaSecondary, target: '_self' },
+      ];
+    } else {
+      v.ctaList = [ { label: 'Get pre-qualified', href: v.prequalHref, style: ctaPrimary, target: '_self' } ];
+    }
+    const learnMap = {
+      loan: { href: 'https://yachtway.com/boat-loans/loan-calculator', label: 'Learn more about the boat loan calculator' },
+      affordability: { href: 'https://yachtway.com/boat-loans/affordability-calculator', label: 'Learn more about boat affordability' },
+      refinance: { href: 'https://yachtway.com/boat-loans/refinance-calculator', label: 'Learn more about refinancing your boat loan' },
+    };
+    v.showLearn = (this.props.mode || 'hub') === 'hub';
+    v.learnHref = learnMap[calc].href;
+    v.learnLabel = learnMap[calc].label;
+    return v;
+  }
+}
+</script>
+</body>
+</html>

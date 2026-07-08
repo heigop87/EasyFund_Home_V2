@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <title>Boat Refinance Calculator | YachtWay</title>
+  <meta name="description" content="See whether refinancing your boat loan lowers your payment. Compare your current payment against a new one at a disclosed illustration rate, and find your break-even point." />
+  <link rel="canonical" href="https://yachtway.com/boat-loans/refinance-calculator" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Boat Refinance Calculator | YachtWay" />
+  <meta property="og:description" content="See whether refinancing your boat loan lowers your payment. Compare your current payment against a new one at a disclosed illustration rate, and find your break-even point." />
+  <meta property="og:url" content="https://yachtway.com/boat-loans/refinance-calculator" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://yachtway.com/boat-loans/refinance-calculator#application",
+      "url": "https://yachtway.com/boat-loans/refinance-calculator",
+      "name": "Boat Refinance Calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YachtWay"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://yachtway.com/boat-loans/refinance-calculator#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Boat loans",
+          "item": "https://yachtway.com/boat-loans/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Refinance calculator"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://yachtway.com/boat-loans/refinance-calculator#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does refinancing a boat loan work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A new loan pays off your current one. You then make payments on the new loan, ideally at a lower rate or on a term that suits you better."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When should I refinance my boat loan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Refinancing tends to make sense when rates have improved since you borrowed, or when a different term fits your cash flow. Use the calculator to compare scenarios at the illustration rate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will a longer term always lower my payment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A longer term usually lowers the monthly payment, but it can raise the total interest you pay over the life of the loan. The breakdown shows both figures."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What rate does the refinance calculator assume?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It uses a 6.5 percent annual rate for illustration. Your actual rate is set by your lender."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a minimum loan amount?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The YachtWay EasyFund loan minimum is $50,000. Cash back of up to $5,000 applies to a refinance that closes and funds, based on your loan amount."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #f8f9fa; }
+    body { font-family: 'Manrope', -apple-system, sans-serif; color: #040011; -webkit-font-smoothing: antialiased; }
+    .material-symbols-outlined { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; line-height: 1; text-transform: none; display: inline-block; white-space: nowrap; word-wrap: normal; direction: ltr; }
+  </style>
+</helmet>
+  <header style="position:sticky;top:0;z-index:50;background:rgba(248,249,250,0.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(4,0,17,0.06)">
+    <div style="max-width:1200px;margin:0 auto;padding:14px clamp(20px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:16px">
+      <a href="Boat Financing Hub.dc.html" style="display:flex;align-items:center"><img src="web-images/yachtway-logo.png" alt="YachtWay" style="height:26px;width:auto;display:block" /></a>
+      <a href="https://yachtway.com/boat-loans/get-pre-qualified?utm_source=yachtway&amp;utm_medium=calculator&amp;utm_campaign=refinance-calculator" style="background:#260754;color:#fff;text-decoration:none;border-radius:12px;padding:11px 22px;font:700 14px Manrope;letter-spacing:0.02em;text-transform:capitalize;white-space:nowrap" style-hover="background:#3a1878">Get pre-qualified</a>
+    </div>
+  </header>
+
+  <main>
+    <section style="max-width:1000px;margin:0 auto;padding:clamp(28px,4vw,44px) clamp(20px,4vw,48px) clamp(20px,3vw,28px)">
+      <nav style="display:flex;align-items:center;gap:8px;font:600 14px Manrope;color:#8a8594;margin-bottom:22px;flex-wrap:wrap">
+        <a href="/boat-loans/" style="color:#6a519a;text-decoration:none">Boat loans</a>
+        <span class="material-symbols-outlined" style="font-size:16px">chevron_right</span>
+        <span>Refinance calculator</span>
+      </nav>
+      <span style="display:block;font:800 14px Manrope;letter-spacing:0.24em;text-transform:uppercase;color:#6a519a;margin-bottom:14px">Marine financing</span>
+      <h1 style="font:800 clamp(34px,5.4vw,58px) Manrope;letter-spacing:-0.025em;line-height:1.05;color:#040011;margin:0 0 16px;max-width:20ch;text-wrap:balance">Boat Refinance Calculator</h1>
+      <p style="font:500 clamp(16px,2vw,19px) Manrope;line-height:1.55;color:#494550;max-width:62ch;margin:0">See whether refinancing your boat loan lowers your monthly payment. Enter your current balance, your current rate, the years remaining, and a proposed new term, and compare the new payment at a disclosed illustration rate.</p>
+    </section>
+
+    <section style="max-width:1000px;margin:0 auto;padding:0 clamp(20px,4vw,48px) clamp(32px,5vw,52px)">
+      <dc-import name="Calculator" mode="refinance" hint-size="100%,640px"></dc-import>
+    </section>
+
+    <section style="max-width:760px;margin:0 auto;padding:clamp(8px,2vw,16px) clamp(20px,4vw,48px) clamp(24px,4vw,40px)">
+          <div style="margin-bottom:32px">
+            <h2 style="font:700 clamp(22px,3vw,28px) Manrope;letter-spacing:-0.015em;color:#040011;margin:0 0 14px">How boat loan refinancing works</h2>
+            <p style="font:500 clamp(15px,1.9vw,17px) Manrope;line-height:1.7;color:#3a3742;margin:0;white-space:pre-line">Refinancing replaces your current boat loan with a new one, ideally at a lower rate or a term that fits your plans better. The calculator compares your current monthly payment against a new payment computed at a 6.5 percent illustration rate over the term you propose.
+
+The new payment and the direction of your monthly change are free. Your full savings breakdown, including total interest saved and your break-even point, unlocks with your email.</p>
+          </div>
+          <div style="margin-bottom:32px">
+            <h2 style="font:700 clamp(22px,3vw,28px) Manrope;letter-spacing:-0.015em;color:#040011;margin:0 0 14px">When refinancing makes sense</h2>
+            <p style="font:500 clamp(15px,1.9vw,17px) Manrope;line-height:1.7;color:#3a3742;margin:0;white-space:pre-line">Refinancing tends to help when rates have moved in your favor since you took out the loan, or when a different term fits your cash flow better. A longer term lowers the monthly payment but can raise the total interest you pay. A shorter term does the opposite.
+
+Because we never publish live rates, use the 6.5 percent illustration to compare scenarios, then let your lender set your actual rate.</p>
+          </div>
+          <div style="margin-bottom:32px">
+            <h2 style="font:700 clamp(22px,3vw,28px) Manrope;letter-spacing:-0.015em;color:#040011;margin:0 0 14px">What you unlock</h2>
+            <p style="font:500 clamp(15px,1.9vw,17px) Manrope;line-height:1.7;color:#3a3742;margin:0;white-space:pre-line">Enter your email to see your total interest saved and your break-even point. The breakdown shows your new monthly payment, the total interest on the new loan, and the point at which your savings cover the cost of refinancing.</p>
+          </div>
+      <div style="border-top:1px solid #e2e8f0;padding-top:32px;margin-top:8px">
+        <h2 style="font:700 clamp(22px,3vw,28px) Manrope;letter-spacing:-0.015em;color:#040011;margin:0 0 22px">Frequently Asked Questions</h2>
+        <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:22px 24px">
+              <h3 style="font:700 17px Manrope;color:#040011;margin:0 0 8px">How does refinancing a boat loan work?</h3>
+              <p style="font:500 15px Manrope;line-height:1.6;color:#494550;margin:0">A new loan pays off your current one. You then make payments on the new loan, ideally at a lower rate or on a term that suits you better.</p>
+            </div>
+            <div style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:22px 24px">
+              <h3 style="font:700 17px Manrope;color:#040011;margin:0 0 8px">When should I refinance my boat loan?</h3>
+              <p style="font:500 15px Manrope;line-height:1.6;color:#494550;margin:0">Refinancing tends to make sense when rates have improved since you borrowed, or when a different term fits your cash flow. Use the calculator to compare scenarios at the illustration rate.</p>
+            </div>
+            <div style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:22px 24px">
+              <h3 style="font:700 17px Manrope;color:#040011;margin:0 0 8px">Will a longer term always lower my payment?</h3>
+              <p style="font:500 15px Manrope;line-height:1.6;color:#494550;margin:0">A longer term usually lowers the monthly payment, but it can raise the total interest you pay over the life of the loan. The breakdown shows both figures.</p>
+            </div>
+            <div style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:22px 24px">
+              <h3 style="font:700 17px Manrope;color:#040011;margin:0 0 8px">What rate does the refinance calculator assume?</h3>
+              <p style="font:500 15px Manrope;line-height:1.6;color:#494550;margin:0">It uses a 6.5 percent annual rate for illustration. Your actual rate is set by your lender.</p>
+            </div>
+            <div style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:22px 24px">
+              <h3 style="font:700 17px Manrope;color:#040011;margin:0 0 8px">Is there a minimum loan amount?</h3>
+              <p style="font:500 15px Manrope;line-height:1.6;color:#494550;margin:0">Yes. The YachtWay EasyFund loan minimum is $50,000. Cash back of up to $5,000 applies to a refinance that closes and funds, based on your loan amount.</p>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="max-width:1000px;margin:0 auto;padding:clamp(8px,2vw,16px) clamp(20px,4vw,48px) clamp(18px,3vw,24px)">
+      <span style="display:block;font:800 12px Manrope;letter-spacing:0.18em;text-transform:uppercase;color:#8a8594;margin-bottom:16px">Related calculators</span>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px">
+        <a href="https://yachtway.com/boat-loans/loan-calculator" style="display:flex;flex-direction:column;background:#fff;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 20px 40px -28px rgba(38,7,84,0.12)" style-hover="border-color:#cbb8ea">
+          <img src="web-images/loan-calculator-hero.jpg" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover" />
+          <span style="display:flex;flex-direction:column;gap:7px;padding:20px 22px">
+            <span style="font:800 11px Manrope;letter-spacing:0.14em;text-transform:uppercase;color:#6a519a">Calculator</span>
+            <span style="font:700 18px Manrope;letter-spacing:-0.01em;color:#040011;line-height:1.2">Boat Loan Calculator</span>
+            <span style="font:500 14px Manrope;line-height:1.55;color:#494550">Estimate your monthly payment and total interest.</span>
+          </span>
+        </a>
+        <a href="https://yachtway.com/boat-loans/affordability-calculator" style="display:flex;flex-direction:column;background:#fff;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 20px 40px -28px rgba(38,7,84,0.12)" style-hover="border-color:#cbb8ea">
+          <img src="web-images/calculator-hero.jpg" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover" />
+          <span style="display:flex;flex-direction:column;gap:7px;padding:20px 22px">
+            <span style="font:800 11px Manrope;letter-spacing:0.14em;text-transform:uppercase;color:#6a519a">Calculator</span>
+            <span style="font:700 18px Manrope;letter-spacing:-0.01em;color:#040011;line-height:1.2">Boat Affordability Calculator</span>
+            <span style="font:500 14px Manrope;line-height:1.55;color:#494550">See the boat price your budget supports.</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section style="max-width:1000px;margin:0 auto;padding:clamp(8px,2vw,16px) clamp(20px,4vw,48px) clamp(24px,4vw,36px)">
+      <span style="display:block;font:800 12px Manrope;letter-spacing:0.18em;text-transform:uppercase;color:#8a8594;margin-bottom:16px">From the learning center</span>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px">
+        <a href="https://yachtway.com/boat-loans/boat-loan-refinance" style="display:flex;flex-direction:column;background:#fff;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 20px 40px -28px rgba(38,7,84,0.12)" style-hover="border-color:#cbb8ea">
+          <img src="web-images/when-to-refinance.jpg" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover" />
+          <span style="display:flex;flex-direction:column;gap:7px;padding:20px 22px">
+            <span style="font:800 11px Manrope;letter-spacing:0.14em;text-transform:uppercase;color:#6a519a">Guide</span>
+            <span style="font:700 18px Manrope;letter-spacing:-0.01em;color:#040011;line-height:1.2">When to refinance</span>
+            <span style="font:500 14px Manrope;line-height:1.55;color:#494550">When a lower rate or new term is worth it.</span>
+          </span>
+        </a>
+        <a href="https://yachtway.com/boat-loans/boat-loan-timeline" style="display:flex;flex-direction:column;background:#fff;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 20px 40px -28px rgba(38,7,84,0.12)" style-hover="border-color:#cbb8ea">
+          <img src="web-images/article-hero-timeline.jpg" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover" />
+          <span style="display:flex;flex-direction:column;gap:7px;padding:20px 22px">
+            <span style="font:800 11px Manrope;letter-spacing:0.14em;text-transform:uppercase;color:#6a519a">Guide</span>
+            <span style="font:700 18px Manrope;letter-spacing:-0.01em;color:#040011;line-height:1.2">Boat loan timeline</span>
+            <span style="font:500 14px Manrope;line-height:1.55;color:#494550">From pre-qualification to funding, step by step.</span>
+          </span>
+        </a>
+        <a href="https://yachtway.com/boat-loans/marine-survey" style="display:flex;flex-direction:column;background:#fff;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 20px 40px -28px rgba(38,7,84,0.12)" style-hover="border-color:#cbb8ea">
+          <img src="web-images/article-hero-survey.jpg" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover" />
+          <span style="display:flex;flex-direction:column;gap:7px;padding:20px 22px">
+            <span style="font:800 11px Manrope;letter-spacing:0.14em;text-transform:uppercase;color:#6a519a">Guide</span>
+            <span style="font:700 18px Manrope;letter-spacing:-0.01em;color:#040011;line-height:1.2">Do you need a survey?</span>
+            <span style="font:500 14px Manrope;line-height:1.55;color:#494550">When lenders require an inspection, and why.</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section style="max-width:1000px;margin:0 auto;padding:0 clamp(20px,4vw,48px) clamp(48px,7vw,72px)">
+      <a href="/boat-loans/" style="display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:22px 26px;text-decoration:none" style-hover="border-color:#260754;background:#faf8ff">
+        <span class="material-symbols-outlined" style="font-size:22px;color:#260754">arrow_back</span>
+        <span style="font:800 16px Manrope;color:#040011;text-transform:capitalize">See all boat financing guides and calculators</span>
+        <span class="material-symbols-outlined" style="font-size:22px;color:#8a8594;margin-left:auto">chevron_right</span>
+      </a>
+    </section>
+  </main>
+
+  <footer style="background:#fff;border-top:1px solid rgba(4,0,17,0.08)">
+    <div style="max-width:1000px;margin:0 auto;padding:clamp(32px,4vw,48px) clamp(20px,4vw,48px)">
+      <p style="font:500 12px Manrope;line-height:1.6;color:#494550;margin:0 0 10px">YachtWay is not a lender. EasyFund connects buyers with matching lenders. Interest rates and terms shown are estimates only and are subject to change. The only rate displayed on this page is a 6.5% annual rate shown as an example. Our calculators are provided for example purposes only but use real-world formulas to help estimate affordability. YachtWay does not offer financial advice.</p>
+      <p style="font:500 12px Manrope;line-height:1.6;color:#494550;margin:0">Your actual interest rate, APR, and loan terms will be determined by your lender upon completion of a full application, credit review, and underwriting. This is not a commitment to lend. All financing is subject to credit approval and program guidelines.</p>
+    </div>
+  </footer>
+</x-dc>
+</body>
+</html>

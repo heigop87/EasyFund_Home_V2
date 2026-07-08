@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <title>YachtWay Marine Financing Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    doc-page:not(:defined) { visibility: hidden; }
+    a { color: #6a519a; text-decoration: underline; text-underline-offset: 2px; }
+    a:hover { color: #260754; }
+    @media print {
+      * , *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      *, *::before, *::after {
+        animation-delay: -99s !important; animation-duration: .001s !important;
+        animation-iteration-count: 1 !important; animation-fill-mode: both !important;
+        animation-play-state: running !important; transition-duration: 0s !important;
+      }
+    }
+  </style>
+  <script>
+    addEventListener('load', () => {
+      (async () => {
+        try { await document.fonts.ready; } catch (e) {}
+        const imgs = Array.from(document.images).filter((i) => !i.complete);
+        await Promise.race([
+          Promise.allSettled(imgs.map((i) => i.decode())),
+          new Promise((r) => setTimeout(r, 8000)),
+        ]);
+        setTimeout(() => window.print(), 700);
+      })();
+    });
+  </script>
+</helmet>
+<x-import component-from-global-scope="doc-page" from="./doc-page.js" size="letter" margin="0.8in" hint-size="100%,100%">
+
+  <div slot="header" style="display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid #ece7f6">
+    <img src="web-images/yachtway-logo.png" alt="YachtWay" style="height:15px;width:auto;display:block" />
+    <span style="font:700 11px Manrope;letter-spacing:0.14em;text-transform:uppercase;color:#a99cc4">Marine Financing Guide</span>
+  </div>
+
+  <div slot="footer" style="display:flex;align-items:center;justify-content:space-between;font:600 10.5px Manrope;letter-spacing:0.06em;color:#a99cc4;padding-top:8px;border-top:1px solid #ece7f6">
+    <span>yachtway.com/boat-loans</span>
+    <span>Illustration only. Your lender sets your actual rate and terms.</span>
+  </div>
+
+  <!-- COVER -->
+  <div style="border-top:4px solid #4a2b8c;margin-bottom:26px"></div>
+  <h1 style="font:800 clamp(34px,5vw,46px) Manrope;letter-spacing:-0.03em;line-height:1.05;color:#150033;margin:0 0 18px">Marine Financing Guide</h1>
+  <p style="font:500 clamp(17px,2vw,19px) Manrope;line-height:1.6;color:#4a4553;margin:0 0 20px;max-width:60ch">Purchasing a yacht requires specialized financing. Marine lenders evaluate assets, borrower strength, and vessel-specific risks differently from traditional auto or home loans. This guide walks through every stage, from prequalification to closing, so you can navigate the process confidently and efficiently.</p>
+
+  <!-- CONTENTS -->
+  <div style="background:#f7f5fc;border:1px solid #ece7f6;border-radius:14px;padding:22px 26px;margin:0 0 8px">
+    <span style="display:block;font:800 10px Manrope;letter-spacing:0.18em;text-transform:uppercase;color:#6a519a;margin-bottom:14px">What's inside</span>
+    <ol style="margin:0;padding:0;list-style:none;columns:2;column-gap:32px;font:600 14px Manrope;color:#2f2f39;line-height:2">
+      <li>1 &nbsp;Marine vs. traditional loans</li>
+      <li>2 &nbsp;What lenders evaluate</li>
+      <li>3 &nbsp;Interest rates, APR &amp; loan types</li>
+      <li>4 &nbsp;What influences your rate</li>
+      <li>5 &nbsp;Documentation checklist</li>
+      <li>6 &nbsp;Surveys &amp; inspections</li>
+      <li>7 &nbsp;Underwriting</li>
+      <li>8 &nbsp;The application process</li>
+      <li>9 &nbsp;Strengthening your application</li>
+      <li>10 &nbsp;Closing &amp; post-approval</li>
+      <li>11 &nbsp;Ongoing ownership costs</li>
+    </ol>
+  </div>
+
+  <!-- 01 -->
+  <div style="margin-top:44px;padding-top:26px;border-top:2px solid #ece7f6">
+    <span style="display:block;font:800 12px Manrope;letter-spacing:0.16em;text-transform:uppercase;color:#6a519a;margin-bottom:6px">Section 1</span>
+    <h2 style="font:800 clamp(23px,3vw,28px) Manrope;letter-spacing:-0.02em;color:#260754;margin:0 0 16px">Marine financing vs. traditional loans</h2>
+  </div>
+  <ul style="margin:0 0 20px;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+    <li style="display:flex;gap:12px;font:400 15.5px Manrope;line-height:1.65;color:#2f2f39"><span style="color:#7e52be;font-weight:800;flex:0 0 auto">›</span><span>Marine loans include underwriting factors unique to yacht ownership, such as vessel condition, survey results, coastal exposure, and intended use.</span></li>
+    <li style="display:flex;gap:12px;font:400 15.5px Manrope;line-height:1.65;color:#2f2f39"><span style="color:#7e52be;font-weight:800;flex:0 0 auto">›</span><span>Terms typically range from 10 to 20 years depending on vessel age, construction type, and loan amount.</span></li>
+    <li style="display:flex;gap:12px;font:400 15.5px Manrope;line-height:1.65;color:#2f2f39"><span style="color:#7e52be;font-weight:800;flex:0 0 auto">›</span><span>Interest rates are influenced by borrower creditworthiness, vessel class, and risk factors such as saltwater usage.</span></li>
+    <li style="display:flex;gap:12px;font:400 15.5px Manrope;line-height:1.65;color:#2f2f39"><span style="color:#7e52be;font-weight:800;flex:0 0 auto">›</span><span>Unlike auto loans, marine lenders often require down payments, surveys, sea trials, mechanical inspections, and a history of financing recreational vehicles or boats.</span></li>
+  </ul>
+
+  <!-- 02 -->
+  <div style="margin-top:44px;padding-top:26px;border-top:2px solid #ece7f6">
+    <span style="display:block;font:800 12px Manrope;letter-spacing:0.16em;text-transform:uppercase;color:#6a519a;margin-bottom:6px">Section 2</span>
+    <h2 style="font:800 clamp(23px,3vw,28px) Manrope;letter-spacing:-0.02em;color:#260754;margin:0 0 16px">What marine lenders evaluate</h2>
+  </div>
+
+  <h3 style="font:700 19px Manrope;color:#150033;margin:28px 0 10px">Credit profile</h3>
+  <p style="font:400 15.5px Manrope;line-height:1.7;color:#2f2f39;margin:0 0 16px">Lenders generally prefer scores above 680 for competitive rates. Higher scores reduce risk and may lower the required down payment. Several factors shape your credit score.</p>
+
+  <h3 style="font:700 17px Manrope;color:#040011;margin:24px 0 8px">You have three credit scores, not one</h3>
+  <p style="font:400 15.5px Manrope;line-height:1.7;color:#2f2f39;margin:0 0 12px">Although we talk about "a credit score" in the singular, you actually have three, one from each major reporting agency: Experian, Equifax, and TransUnion. Different lenders rely on different scores when evaluating your boat loan. The scores are usually similar but not always identical.</p>
+  <div style="background:#f7f5fc;border:1px solid #ece7f6;border-radius:14px;padding:18px 22px;margin:0 0 20px">
+    <p style="font:500 14.5px Manrope;line-height:1.65;color:#2f2f39;margin:0">You can check your reports from all three agencies once per year for free at <a href="https://www.annualcreditreport.com">annualcreditreport.com</a>. Avoid relying on third-party services for your score. Their models are not used by most lenders and may not reflect the score evaluated for your loan.</p>
+  </div>
+
+  <h3 style="font:700 17px Manrope;color:#040011;margin:24px 0 10px">FICO score guide (Experian)</h3>
+  <table style="width:100%;border-collapse:collapse;margin:0 0 22px;font-family:Manrope">
+    <thead>
+      <tr>
+        <th style="text-align:left;padding:12px 16px;background:#f0e9fb;border-bottom:2px solid #dcccf2;font:700 13px Manrope;color:#4a2b8c">Rating</th>
+        <th style="text-align:right;padding:12px 16px;background:#f0e9fb;border-bottom:2px solid #dcccf2;font:700 13px Manrope;color:#4a2b8c">Score range</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="padding:12px 16px;border-bottom:1px solid #ece7f6;font:600 14px Manrope;color:#150033">Exceptional</td><td style="padding:12px 16px;border-bottom:1px solid #ece7f6;text-align:right;font:500 14px Manrope;color:#2f2f39">800 – 850</td></tr>
+      <tr><td style="padding:12px 16px;border-bottom:1px solid #ece7f6;font:600 14px Manrope;color:#150033">Very good</td><td style="padding:12px 16px;border-bottom:1px solid #ece7f6;text-align:right;font:500 14px Manrope;color:#2f2f39">740 – 799</td></tr>
+      <tr><td style="padding:12px 16px;border-bottom:1px solid #ece7f6;font:600 14px Manrope;color:#150033">Good</td><td style="padding:12px 16px;border-bottom:1px solid #ece7f6;text-align:right;font:500 14px Manrope;color:#2f2f39">670 – 739</td></tr>
+      <tr><td style="padding:12px 16px;border-bottom:1px solid #ece7f6;font:600 14px Manrope;color:#150033">Fair</td><td style="padding:12px 16px;border-bottom:1px solid #ece7f6;text-align:right;font:500 14px Manrope;color:#2f2f39">580 – 669</td></tr>
+      <tr><td style="padding:12px 16px;font:600 14px Manrope;color:#150033">Poor</td><td style="padding:12px 16px;text-align:right;font:500 14px Manrope;color:#2f2f39">300 – 579</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font:700 17px Manrope;color:#040011;margin:24px 0 8px">Payment history</h3>
+  <p style="font:400 15.5px Manrope;line-height:1.7;color:#2f2f39;margin:0 0 16px">Payment history is the single most important factor in your score. Always pay every bill on or before its due date. Be mindful that recent credit inquiries, such as applying for new accounts, can temporarily lower your score, so avoid opening multiple accounts at once.</p>
+
+  <h3 style="font:700 17px Manrope;color:#040011;margin:24px 0 8px">Types and length of credit</h3>
+  <p style="font:400 15.5px Manrope;line-height:1.7;color:#2f2f39;margin:0 0 16px">A mortgage held for at least two years with every payment made on time raises your score, as does responsibly carrying multiple cards and loans. Length of credit matters too: the longer you have held credit, the better. This is why paying off a car loan can actually lower your score, because it shortens your active credit history.</p>
+
+  <h3 style="font:700 17px Manrope;color:#040011;margin:24px 0 8px">Credit utilization</h3>
+  <p style="font:400 15.5px Manrope;line-height:1.7;color:#2f2f39;margin:0 0 12px">This is the ratio of your card balances to your credit limits. Carrying cards helps your score, but high balances hurt it. A good rule of thumb is to use less than 30 percent of your limit. If your limit is $5,000, keep the balance under $1,500.</p>
+  <div style="background:#f7f5fc;border:1px solid #ece7f6;border-radius:14px;padding:18px 22px;margin:0 0 20px">
+    <span style="display:block;font:800 10px Manrope;letter-spacing:0.16em;text-transform:uppercase;color:#6a519a;margin-bottom:10px">Watch the reporting date</span>
+    <p style="font:500 14.5px Manrope;line-height:1.65;color:#2f2f39;margin:0">Some borrowers put everything on a card for points and pay it off monthly. That can work, but beware the timing. Say your bill is due on the 15th and you pay the statement balance by then. Any spending after the statement closing date becomes next month's balance, which still shows on your account even though it is not yet due. If that current balance is over 30 percent of your limit when the card reports to the bureaus, it registers as high utilization. So even when you always pay on time and owe no interest, a high reported balance can still lower your score, simply because of when the card reports.</p>
+  </div>
+
+  <h3 style="font:700 19px Manrope;color:#150033;margin:32px 0 10px">Income stability</h3>
+  <p style="font:400 15.5px Manrope;line-height:1.7;color:#2f2f39;margin:0 0 12px">Lenders look for at least two years of consistent income, whether W-2, 1099, or business income, as part of judging your ability to manage a marine loan. A stable earnings history strengthens your profile and improves approval odds. Some lenders offer true "stated income" programs for loans up to about $250,000, where no income or asset documents are required as long as your overall financial strength meets their criteria. As a general rule, though, for loans over $150,000 most lenders require two years of verifiable income documentation even when the rest of the application is strong.</p>
+
+  <h3 style="font:700 19px Manrope;color:#150033;margin:32px 0 10px">Liquidity and net worth</h3>
+  <p style="font:400 15.5px Manrope;line-height:1.7;color:#2f2f39;margin:0 0 12px">Marine lenders carefully weigh your reserves and overall net worth to confirm you can manage the ongoing costs of ownership: maintenance, insurance, docking, and unexpected repairs. A strong liquidity position shows you can cover payments and expenses even if income fluctuates. Lenders often look for a reserve of at least three to six months of total ownership costs as a safety buffer.</p>
+  <p style="font:400 15.5px Manrope;line-height:1.7;color:#2f2f39;margin:0 0 12px">Net worth matters as well. Assets beyond the vessel, such as investments, real estate, or retirement accounts, strengthen your application and can reduce the lender's perceived risk. To verify both, lenders usually request a current, signed Personal Financial Statement (PFS) detailing your assets, liabilities, and net worth. For larger loans, or when financing older or high-value vessels, demonstrating liquidity and net worth is critical to approval and may help secure better rates or terms.</p>
+
+  <h3 style="font:700 19px Manrope;color:#150033;margin:32px 0 10px">Vessel age</h3>
+  <p style="font:400 15.5px Manrope;line-height:1.7;color:#2f2f39;margin:0 0 12px">Lenders prefer newer vessels with solid resale value. Older boats may still qualify but often require more supporting documentation. Generally, vessels financed above $100,000 may be up to 30 years old, while boats under $100,000 are typically capped at 20 years.</p>
+
+  <h3 style="font:700 19px Manrope;color:#150033;margin:32px 0 10px">Down payment</h3>
+  <p style="font:400 15.5px Manrope;line-height:1.7;color:#2f2f39;margin:0 0 14px">Typically 10 to 35 percent. A larger down payment can offset concerns about vessel age or credit history. Minimums scale with loan size:</p>
+  <table style="width:100%;border-collapse:collapse;margin:0 0 22px;font-family:Manrope">
+    <thead>
+      <tr>
+        <th style="text-align:left;padding:12px 16px;background:#f0e9fb;border-bottom:2px solid #dcccf2;font:700 13px Manrope;color:#4a2b8c">Loan amount</th>
+        <th style="text-align:right;padding:12px 16px;background:#f0e9fb;border-bottom:2px solid #dcccf2;font:700 13px Manrope;color:#4a2b8c">Typical minimum down</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="padding:12px 16px;border-bottom:1px solid #ece7f6;font:600 14px Manrope;color:#150033">Over $150,000</td><td style="padding:12px 16px;border-bottom:1px solid #ece7f6;text-align:right;font:500 14px Manrope;color:#2f2f39">At least 20%</td></tr>
+      <tr><td style="padding:12px 16px;border-bottom:1px solid #ece7f6;font:600 14px Manrope;color:#150033">$100,000 – $150,000</td><td style="padding:12px 16px;border-bottom:1px solid #ece7f6;text-align:right;font:500 14px Manrope;color:#2f2f39">15%</td></tr>
+      <tr><td style="padding:12px 16px;font:600 14px Manrope;color:#150033">Under $100,000</td><td style="padding:12px 16px;text-align:right;font:500 14px Manrope;color:#2f2f39">As low as 0% with perfect credit</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font:700 19px Manrope;color:#150033;margin:32px 0 10px">Debt-to-income ratio (DTI)</h3>
+  <p style="font:400 15.5px Manrope;line-height:1.7;color:#2f2f39;margin:0 0 12px">Lenders assess both your monthly obligations and long-term sustainability. Applicants with less debt have a much greater chance of approval. To calculate your DTI you need two figures: your gross (pre-tax) monthly income and your total monthly debt payments, including rent or mortgage and every loan and credit card payment on your credit report.</p>
+  <div style="background:#f7f5fc;border:1px solid #ece7f6;border-radius:14px;padding:18px 22px;margin:0 0 20px">
+    <span style="display:block;font:800 10px Manrope;letter-spacing:0.16em;text-transform:uppercase;color:#6a519a;margin-bottom:10px">Worked example</span>
+    <p style="font:500 14.5px Manrope;line-height:1.7;color:#2f2f39;margin:0">Gross monthly income of $10,000. A new boat payment of $1,500 plus $2,500 of other monthly debt totals $4,000. Divide $4,000 by $10,000 for a DTI of 40 percent. Most lenders want to see a DTI of no more than 40 percent.</p>
+  </div>
+
+  <h3 style="font:700 19px Manrope;color:#150033;margin:32px 0 10px">Comparable credit</h3>
+  <p style="font:400 15.5px Manrope;line-height:1.7;color:#2f2f39;margin:0 0 16px">Lenders review your credit history and will typically lend only as much as you have already borrowed for a car or other recreational vehicle.</p>
+
+  <h3 style="font:700 19px Manrope;color:#150033;margin:32px 0 10px">Boating history</h3>
+  <p style="font:400 15.5px Manrope;line-height:1.7;color:#2f2f39;margin:0 0 16px">Lenders also weigh your boating history. To finance a boat you generally have to start small and work your way up. Do not expect approval if your first boat is a million-dollar vessel.</p>
+
+  <!-- 03 -->
+  <div style="margin-top:44px;padding-top:26px;border-top:2px solid #ece7f6">
+    <span style="display:block;font:800 12px Manrope;letter-spacing:0.16em;text-transform:uppercase;color:#6a519a;margin-bottom:6px">Section 3</span>
+    <h2 style="font:800 clamp(23px,3vw,28px) Manrope;letter-spacing:-0.02em;color:#260754;margin:0 0 16px">Interest rates, APR &amp; loan types</h2>
+  </div>
+  <p style="font:400 15.5px Manrope;line-height:1.7;color:#2f2f39;margin:0 0 16px">Understanding how interest rates, APRs, and loan structures work lets you compare lenders accurately.</p>
+
+  <h3 style="font:700 17px Manrope;color:#040011;margin:24px 0 8px">Interest rates</h3>
+  <p style="font:400 15.5px Manrope;line-height:1.7;color:#2f2f39;margin:0 0 16px">The interest rate is the percentage a lender charges on your balance. As you pay down principal, the portion of each payment going to interest decreases over time. Generally, the lower the rate, the more affordable the loan.</p>
+
+  <div style="display:flex;flex-direction:column;gap:16px;margin:0 0 20px">
+    <div style="border-left:3px solid #7e52be;padding-left:18px">
+      <span style="display:block;font:700 16px Manrope;color:#150033;margin-bottom:4px">Fixed-rate loans</span>
+      <span style="font:400 15px Manrope;line-height:1.65;color:#2f2f39">The most straightforward option. Your principal and interest payment stays the same for the entire term, budgeting is easier, and you avoid the risk of rising rates mid-loan. For buyers who want predictability, fixed is the preferred structure.</span>
+    </div>
+    <div style="border-left:3px solid #7e52be;padding-left:18px">
+      <span style="display:block;font:700 16px Manrope;color:#150033;margin-bottom:4px">Variable-rate loans</span>
+      <span style="font:400 15px Manrope;line-height:1.65;color:#2f2f39">These usually start with a lower introductory rate, which makes early payments more attractive. The rate can rise or fall over time within annual and lifetime caps. When rates are already low, there is limited room to fall, making increases more likely than decreases.</span>
+    </div>
+    <div style="border-left:3px solid #7e52be;padding-left:18px">
+      <span style="display:block;font:700 16px Manrope;color:#150033;margin-bottom:4px">Balloon loans</span>
+      <span style="font:400 15px Manrope;line-height:1.65;color:#2f2f39">Monthly payments can resemble a fixed or variable loan, but the remaining balance comes due in one lump sum after a shorter period, often two to three years. Useful for buyers who plan to sell or trade the vessel within a few years and want lower initial payments.</span>
+    </div>
+  </div>
+
+  <h3 style="font:700 17px Manrope;color:#040011;margin:24px 0 8px">APR: the true cost of borrowing</h3>
+  <p style="font:400 15.5px Manrope;line-height:1.7;color:#2f2f39;margin:0 0 10px">When comparing lenders, look beyond the interest rate to the Annual Percentage Rate. APR reflects the total cost of borrowing, including the interest rate, any lender fees, and any interest that accrues before your first payment. That makes it the most accurate apples-to-apples comparison across lenders.</p>
+  <div style="background:#f7f5fc;border:1px solid #ece7f6;border-radius:14px;padding:18px 22px;margin:0 0 20px">
+    <span style="display:block;font:800 10px Manrope;letter-spacing:0.16em;text-transform:uppercase;color:#6a519a;margin-bottom:10px">Expert tip</span>
+    <p style="font:500 14.5px Manrope;line-height:1.7;color:#2f2f39;margin:0">Compare the gap between the interest rate and the APR. A small difference means minimal fees. A large difference means the lender is charging higher fees or adding costs within the loan structure.</p>
+  </div>
+
+  <!-- 04 -->
+  <div style="margin-top:44px;padding-top:26px;border-top:2px solid #ece7f6">
+    <span style="display:block;font:800 12px Manrope;letter-spacing:0.16em;text-transform:uppercase;color:#6a519a;margin-bottom:6px">Section 4</span>
+    <h2 style="font:800 clamp(23px,3vw,28px) Manrope;letter-spacing:-0.02em;color:#260754;margin:0 0 16px">What influences your interest rate</h2>
+  </div>
+  <ul style="margin:0 0 20px;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px">
+    <li style="display:flex;gap:10px;font:400 15px Manrope;line-height:1.5;color:#2f2f39"><span style="color:#7e52be;font-weight:800">›</span><span>Credit score and credit depth</span></li>
+    <li style="display:flex;gap:10px;font:400 15px Manrope;line-height:1.5;color:#2f2f39"><span style="color:#7e52be;font-weight:800">›</span><span>Vessel age, construction material, and brand reputation</span></li>
+    <li style="display:flex;gap:10px;font:400 15px Manrope;line-height:1.5;color:#2f2f39"><span style="color:#7e52be;font-weight:800">›</span><span>Loan amount and down payment percentage</span></li>
+    <li style="display:flex;gap:10px;font:400 15px Manrope;line-height:1.5;color:#2f2f39"><span style="color:#7e52be;font-weight:800">›</span><span>Saltwater vs. freshwater usage (varies by lender)</span></li>
+    <li style="display:flex;gap:10px;font:400 15px Manrope;line-height:1.5;color:#2f2f39"><span style="color:#7e52be;font-weight:800">›</span><span>Borrower liquidity and savings</span></li>
+    <li style="display:flex;gap:10px;font:400 15px Manrope;line-height:1.5;color:#2f2f39"><span style="color:#7e52be;font-weight:800">›</span><span>Market rate environment and lender tier</span></li>
+  </ul>
+
+  <!-- 05 -->
+  <div style="margin-top:44px;padding-top:26px;border-top:2px solid #ece7f6">
+    <span style="display:block;font:800 12px Manrope;letter-spacing:0.16em;text-transform:uppercase;color:#6a519a;margin-bottom:6px">Section 5</span>
+    <h2 style="font:800 clamp(23px,3vw,28px) Manrope;letter-spacing:-0.02em;color:#260754;margin:0 0 16px">Required documentation checklist</h2>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;margin:0 0 20px">
+    <div style="display:flex;gap:10px;font:400 15px Manrope;line-height:1.5;color:#2f2f39"><span style="color:#297b00;font-weight:800">✓</span><span>Government-issued identification</span></div>
+    <div style="display:flex;gap:10px;font:400 15px Manrope;line-height:1.5;color:#2f2f39"><span style="color:#297b00;font-weight:800">✓</span><span>Two years of tax returns (personal or business)</span></div>
+    <div style="display:flex;gap:10px;font:400 15px Manrope;line-height:1.5;color:#2f2f39"><span style="color:#297b00;font-weight:800">✓</span><span>Year-to-date profit &amp; loss, if self-employed</span></div>
+    <div style="display:flex;gap:10px;font:400 15px Manrope;line-height:1.5;color:#2f2f39"><span style="color:#297b00;font-weight:800">✓</span><span>Most recent bank statements to verify liquidity</span></div>
+    <div style="display:flex;gap:10px;font:400 15px Manrope;line-height:1.5;color:#2f2f39"><span style="color:#297b00;font-weight:800">✓</span><span>Proof of down payment (statement, wire confirmation)</span></div>
+    <div style="display:flex;gap:10px;font:400 15px Manrope;line-height:1.5;color:#2f2f39"><span style="color:#297b00;font-weight:800">✓</span><span>Signed purchase agreement or bill of sale</span></div>
+    <div style="display:flex;gap:10px;font:400 15px Manrope;line-height:1.5;color:#2f2f39"><span style="color:#297b00;font-weight:800">✓</span><span>Vessel photos, including HIN and engine serial numbers</span></div>
+    <div style="display:flex;gap:10px;font:400 15px Manrope;line-height:1.5;color:#2f2f39"><span style="color:#297b00;font-weight:800">✓</span><span>Full marine survey (condition &amp; valuation)</span></div>
+    <div style="display:flex;gap:10px;font:400 15px Manrope;line-height:1.5;color:#2f2f39"><span style="color:#297b00;font-weight:800">✓</span><span>Mechanical survey for engines, generator, propulsion, when applicable</span></div>
+    <div style="display:flex;gap:10px;font:400 15px Manrope;line-height:1.5;color:#2f2f39"><span style="color:#297b00;font-weight:800">✓</span><span>Insurance binder naming lender as loss payee</span></div>
+  </div>
+
+  <!-- 06 -->
+  <div style="margin-top:44px;padding-top:26px;border-top:2px solid #ece7f6">
+    <span style="display:block;font:800 12px Manrope;letter-spacing:0.16em;text-transform:uppercase;color:#6a519a;margin-bottom:6px">Section 6</span>
+    <h2 style="font:800 clamp(23px,3vw,28px) Manrope;letter-spacing:-0.02em;color:#260754;margin:0 0 16px">Surveys &amp; inspections</h2>
+  </div>
+  <ul style="margin:0 0 20px;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+    <li style="display:flex;gap:12px;font:400 15.5px Manrope;line-height:1.65;color:#2f2f39"><span style="color:#7e52be;font-weight:800;flex:0 0 auto">›</span><span>The condition &amp; valuation (C&amp;V) survey assesses hull condition, safety equipment, structural integrity, and market value.</span></li>
+    <li style="display:flex;gap:12px;font:400 15.5px Manrope;line-height:1.65;color:#2f2f39"><span style="color:#7e52be;font-weight:800;flex:0 0 auto">›</span><span>A mechanical survey evaluates propulsion systems, engines, generators, and diagnostics.</span></li>
+    <li style="display:flex;gap:12px;font:400 15.5px Manrope;line-height:1.65;color:#2f2f39"><span style="color:#7e52be;font-weight:800;flex:0 0 auto">›</span><span>Surveys protect both lender and buyer by identifying safety issues or unexpected repair costs.</span></li>
+    <li style="display:flex;gap:12px;font:400 15.5px Manrope;line-height:1.65;color:#2f2f39"><span style="color:#7e52be;font-weight:800;flex:0 0 auto">›</span><span>Some lenders may waive surveys on newer vessels but require inspections or CSI checks instead.</span></li>
+  </ul>
+
+  <!-- 07 -->
+  <div style="margin-top:44px;padding-top:26px;border-top:2px solid #ece7f6">
+    <span style="display:block;font:800 12px Manrope;letter-spacing:0.16em;text-transform:uppercase;color:#6a519a;margin-bottom:6px">Section 7</span>
+    <h2 style="font:800 clamp(23px,3vw,28px) Manrope;letter-spacing:-0.02em;color:#260754;margin:0 0 16px">Underwriting boat loans</h2>
+  </div>
+  <p style="font:400 15.5px Manrope;line-height:1.7;color:#2f2f39;margin:0 0 12px">Underwriting is the review a lender completes once your application is submitted. It evaluates two things: your financial profile and the vessel itself.</p>
+  <p style="font:400 15.5px Manrope;line-height:1.7;color:#2f2f39;margin:0 0 12px">The financial side, covered above, includes income, existing debt, DTI, credit score, employment stability, payment history, and overall credit behavior. But the boat is also underwritten, because it serves as the collateral.</p>
+  <p style="font:400 15.5px Manrope;line-height:1.7;color:#2f2f39;margin:0 0 16px">Lenders want to confirm the price reflects realistic market value. Newer boats raise fewer concerns because their valuations are more predictable. Used vessels can require closer scrutiny, especially when the asking price is above comparable market values. If a used boat's valuation is questionable, a lender may still approve the loan if you make a larger down payment to reduce their risk. Some lenders also restrict age, condition, or specific types of boats they will finance, so learn those parameters early.</p>
+
+  <!-- 08 -->
+  <div style="margin-top:44px;padding-top:26px;border-top:2px solid #ece7f6">
+    <span style="display:block;font:800 12px Manrope;letter-spacing:0.16em;text-transform:uppercase;color:#6a519a;margin-bottom:6px">Section 8</span>
+    <h2 style="font:800 clamp(23px,3vw,28px) Manrope;letter-spacing:-0.02em;color:#260754;margin:0 0 16px">The application process, step by step</h2>
+  </div>
+  <ol style="margin:0 0 20px;padding:0;list-style:none;display:flex;flex-direction:column;gap:0">
+    <li style="display:flex;gap:16px;align-items:flex-start;padding-bottom:18px;border-left:2px solid #ece7f6;margin-left:14px;padding-left:24px;position:relative"><span style="position:absolute;left:-14px;top:0;width:28px;height:28px;border-radius:50%;background:#4a2b8c;color:#fff;display:flex;align-items:center;justify-content:center;font:800 12px Manrope">1</span><span style="font:400 15.5px Manrope;line-height:1.6;color:#2f2f39">Submit your EasyFund application on YachtWay.</span></li>
+    <li style="display:flex;gap:16px;align-items:flex-start;padding-bottom:18px;border-left:2px solid #ece7f6;margin-left:14px;padding-left:24px;position:relative"><span style="position:absolute;left:-14px;top:0;width:28px;height:28px;border-radius:50%;background:#4a2b8c;color:#fff;display:flex;align-items:center;justify-content:center;font:800 12px Manrope">2</span><span style="font:400 15.5px Manrope;line-height:1.6;color:#2f2f39">Upload your documentation: ID, bank statements, income documents, and vessel documents.</span></li>
+    <li style="display:flex;gap:16px;align-items:flex-start;padding-bottom:18px;border-left:2px solid #ece7f6;margin-left:14px;padding-left:24px;position:relative"><span style="position:absolute;left:-14px;top:0;width:28px;height:28px;border-radius:50%;background:#4a2b8c;color:#fff;display:flex;align-items:center;justify-content:center;font:800 12px Manrope">3</span><span style="font:400 15.5px Manrope;line-height:1.6;color:#2f2f39">YachtWay matches you with qualified marine lenders based on your financial profile and vessel details.</span></li>
+    <li style="display:flex;gap:16px;align-items:flex-start;padding-bottom:18px;border-left:2px solid #ece7f6;margin-left:14px;padding-left:24px;position:relative"><span style="position:absolute;left:-14px;top:0;width:28px;height:28px;border-radius:50%;background:#4a2b8c;color:#fff;display:flex;align-items:center;justify-content:center;font:800 12px Manrope">4</span><span style="font:400 15.5px Manrope;line-height:1.6;color:#2f2f39">The lender evaluates creditworthiness, vessel condition, and risk factors.</span></li>
+    <li style="display:flex;gap:16px;align-items:flex-start;padding-bottom:18px;border-left:2px solid #ece7f6;margin-left:14px;padding-left:24px;position:relative"><span style="position:absolute;left:-14px;top:0;width:28px;height:28px;border-radius:50%;background:#4a2b8c;color:#fff;display:flex;align-items:center;justify-content:center;font:800 12px Manrope">5</span><span style="font:400 15.5px Manrope;line-height:1.6;color:#2f2f39">Approval is issued, often with specific conditions such as an insurance binder or additional financial statements.</span></li>
+    <li style="display:flex;gap:16px;align-items:flex-start;padding-bottom:18px;border-left:2px solid #ece7f6;margin-left:14px;padding-left:24px;position:relative"><span style="position:absolute;left:-14px;top:0;width:28px;height:28px;border-radius:50%;background:#4a2b8c;color:#fff;display:flex;align-items:center;justify-content:center;font:800 12px Manrope">6</span><span style="font:400 15.5px Manrope;line-height:1.6;color:#2f2f39">You complete the closing documents.</span></li>
+    <li style="display:flex;gap:16px;align-items:flex-start;margin-left:14px;padding-left:24px;position:relative"><span style="position:absolute;left:-14px;top:0;width:28px;height:28px;border-radius:50%;background:#297b00;color:#fff;display:flex;align-items:center;justify-content:center;font:800 12px Manrope">7</span><span style="font:400 15.5px Manrope;line-height:1.6;color:#2f2f39">Funds are released to the seller or dealer after all requirements are met.</span></li>
+  </ol>
+
+  <!-- 09 -->
+  <div style="margin-top:44px;padding-top:26px;border-top:2px solid #ece7f6">
+    <span style="display:block;font:800 12px Manrope;letter-spacing:0.16em;text-transform:uppercase;color:#6a519a;margin-bottom:6px">Section 9</span>
+    <h2 style="font:800 clamp(23px,3vw,28px) Manrope;letter-spacing:-0.02em;color:#260754;margin:0 0 16px">Strengthening your application</h2>
+  </div>
+  <ul style="margin:0 0 20px;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+    <li style="display:flex;gap:12px;font:400 15.5px Manrope;line-height:1.65;color:#2f2f39"><span style="color:#7e52be;font-weight:800;flex:0 0 auto">›</span><span>Improve your credit score by paying down revolving balances.</span></li>
+    <li style="display:flex;gap:12px;font:400 15.5px Manrope;line-height:1.65;color:#2f2f39"><span style="color:#7e52be;font-weight:800;flex:0 0 auto">›</span><span>Increase your down payment to reduce the loan-to-value ratio.</span></li>
+    <li style="display:flex;gap:12px;font:400 15.5px Manrope;line-height:1.65;color:#2f2f39"><span style="color:#7e52be;font-weight:800;flex:0 0 auto">›</span><span>Prepare financial documents early to avoid delays.</span></li>
+    <li style="display:flex;gap:12px;font:400 15.5px Manrope;line-height:1.65;color:#2f2f39"><span style="color:#7e52be;font-weight:800;flex:0 0 auto">›</span><span>Choose a vessel with strong resale value and clean maintenance records.</span></li>
+    <li style="display:flex;gap:12px;font:400 15.5px Manrope;line-height:1.65;color:#2f2f39"><span style="color:#7e52be;font-weight:800;flex:0 0 auto">›</span><span>Respond quickly to lender requests. Speed increases approval probability.</span></li>
+    <li style="display:flex;gap:12px;font:400 15.5px Manrope;line-height:1.65;color:#2f2f39"><span style="color:#7e52be;font-weight:800;flex:0 0 auto">›</span><span>Avoid large financial changes, such as new loans or major purchases, during underwriting.</span></li>
+    <li style="display:flex;gap:12px;font:400 15.5px Manrope;line-height:1.65;color:#2f2f39"><span style="color:#7e52be;font-weight:800;flex:0 0 auto">›</span><span>Verify that the address on your government-issued ID matches the address on your loan application.</span></li>
+  </ul>
+
+  <!-- 10 -->
+  <div style="margin-top:44px;padding-top:26px;border-top:2px solid #ece7f6">
+    <span style="display:block;font:800 12px Manrope;letter-spacing:0.16em;text-transform:uppercase;color:#6a519a;margin-bottom:6px">Section 10</span>
+    <h2 style="font:800 clamp(23px,3vw,28px) Manrope;letter-spacing:-0.02em;color:#260754;margin:0 0 16px">Closing &amp; post-approval</h2>
+  </div>
+  <ul style="margin:0 0 20px;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+    <li style="display:flex;gap:12px;font:400 15.5px Manrope;line-height:1.65;color:#2f2f39"><span style="color:#7e52be;font-weight:800;flex:0 0 auto">›</span><span>Finalize and sign the loan agreement via digital signature.</span></li>
+    <li style="display:flex;gap:12px;font:400 15.5px Manrope;line-height:1.65;color:#2f2f39"><span style="color:#7e52be;font-weight:800;flex:0 0 auto">›</span><span>Provide an insurance binder listing the lender as loss payee. You can arrange coverage through YachtWay MasterCover, which connects you with A-rated underwriters.</span></li>
+    <li style="display:flex;gap:12px;font:400 15.5px Manrope;line-height:1.65;color:#2f2f39"><span style="color:#7e52be;font-weight:800;flex:0 0 auto">›</span><span>Complete any required surveys, mechanical inspections, or documentation updates.</span></li>
+    <li style="display:flex;gap:12px;font:400 15.5px Manrope;line-height:1.65;color:#2f2f39"><span style="color:#7e52be;font-weight:800;flex:0 0 auto">›</span><span>The lender verifies title, documentation, and lien status.</span></li>
+    <li style="display:flex;gap:12px;font:400 15.5px Manrope;line-height:1.65;color:#2f2f39"><span style="color:#7e52be;font-weight:800;flex:0 0 auto">›</span><span>Funds are disbursed to the seller or dealer upon clearance.</span></li>
+    <li style="display:flex;gap:12px;font:400 15.5px Manrope;line-height:1.65;color:#2f2f39"><span style="color:#7e52be;font-weight:800;flex:0 0 auto">›</span><span>You receive the closing package, payment schedule, and lender contact details.</span></li>
+  </ul>
+
+  <!-- 11 -->
+  <div style="margin-top:44px;padding-top:26px;border-top:2px solid #ece7f6">
+    <span style="display:block;font:800 12px Manrope;letter-spacing:0.16em;text-transform:uppercase;color:#6a519a;margin-bottom:6px">Section 11</span>
+    <h2 style="font:800 clamp(23px,3vw,28px) Manrope;letter-spacing:-0.02em;color:#260754;margin:0 0 16px">Ongoing ownership costs to plan for</h2>
+  </div>
+  <ul style="margin:0 0 18px;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px">
+    <li style="display:flex;gap:10px;font:400 15px Manrope;line-height:1.5;color:#2f2f39"><span style="color:#7e52be;font-weight:800">›</span><span>Insurance premiums (vary by size, region, coverage)</span></li>
+    <li style="display:flex;gap:10px;font:400 15px Manrope;line-height:1.5;color:#2f2f39"><span style="color:#7e52be;font-weight:800">›</span><span>Dockage and storage fees</span></li>
+    <li style="display:flex;gap:10px;font:400 15px Manrope;line-height:1.5;color:#2f2f39"><span style="color:#7e52be;font-weight:800">›</span><span>Fuel and operating expenses</span></li>
+    <li style="display:flex;gap:10px;font:400 15px Manrope;line-height:1.5;color:#2f2f39"><span style="color:#7e52be;font-weight:800">›</span><span>Unexpected repairs or upgrades</span></li>
+    <li style="display:flex;gap:10px;font:400 15px Manrope;line-height:1.5;color:#2f2f39"><span style="color:#7e52be;font-weight:800">›</span><span>USCG documentation or state registration renewals</span></li>
+    <li style="display:flex;gap:10px;font:400 15px Manrope;line-height:1.5;color:#2f2f39"><span style="color:#7e52be;font-weight:800">›</span><span>Regular maintenance and seasonal services</span></li>
+  </ul>
+  <p style="font:400 15.5px Manrope;line-height:1.7;color:#2f2f39;margin:0 0 14px">As a general rule of thumb, annual maintenance runs 8 to 15 percent of the boat's value, covering routine service, bottom paint, cleaning, minor repairs, and general upkeep. The real range depends on size, age, and whether the boat lives in saltwater.</p>
+  <table style="width:100%;border-collapse:collapse;margin:0 0 16px;font-family:Manrope">
+    <thead>
+      <tr>
+        <th style="text-align:left;padding:12px 16px;background:#f0e9fb;border-bottom:2px solid #dcccf2;font:700 13px Manrope;color:#4a2b8c">Vessel size</th>
+        <th style="text-align:left;padding:12px 16px;background:#f0e9fb;border-bottom:2px solid #dcccf2;font:700 13px Manrope;color:#4a2b8c">Annual maintenance</th>
+        <th style="text-align:left;padding:12px 16px;background:#f0e9fb;border-bottom:2px solid #dcccf2;font:700 13px Manrope;color:#4a2b8c">Why</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="padding:12px 16px;border-bottom:1px solid #ece7f6;font:600 14px Manrope;color:#150033">Under 30 ft</td><td style="padding:12px 16px;border-bottom:1px solid #ece7f6;font:600 14px Manrope;color:#4a2b8c">5 – 10%</td><td style="padding:12px 16px;border-bottom:1px solid #ece7f6;font:400 13.5px Manrope;line-height:1.5;color:#2f2f39">Outboards cost less, fewer systems</td></tr>
+      <tr><td style="padding:12px 16px;border-bottom:1px solid #ece7f6;font:600 14px Manrope;color:#150033">30 – 60 ft</td><td style="padding:12px 16px;border-bottom:1px solid #ece7f6;font:600 14px Manrope;color:#4a2b8c">10 – 20%</td><td style="padding:12px 16px;border-bottom:1px solid #ece7f6;font:400 13.5px Manrope;line-height:1.5;color:#2f2f39">Haul-outs, electronics, generators, air conditioning</td></tr>
+      <tr><td style="padding:12px 16px;font:600 14px Manrope;color:#150033">60 ft and up</td><td style="padding:12px 16px;font:600 14px Manrope;color:#4a2b8c">15 – 25%</td><td style="padding:12px 16px;font:400 13.5px Manrope;line-height:1.5;color:#2f2f39">Professional crew, complex systems, more frequent repairs</td></tr>
+    </tbody>
+  </table>
+  <p style="font:400 15.5px Manrope;line-height:1.7;color:#2f2f39;margin:0 0 8px">Two factors shift these numbers sharply. Saltwater boats cost roughly two to three times more to maintain than freshwater boats, driven by corrosion, bottom growth, and more frequent paint and zincs. Engine type matters too: gas outboards carry the lowest maintenance, diesel inboards cost more but last longer, and high-performance vessels sit at the top of every range.</p>
+
+  <!-- CLOSE -->
+  <div style="margin-top:40px;padding:26px 28px;background:linear-gradient(150deg,#2b0075,#4a2b8c);border-radius:18px">
+    <span style="display:block;font:800 11px Manrope;letter-spacing:0.18em;text-transform:uppercase;color:#c9b8ec;margin-bottom:10px">Ready when you are</span>
+    <p style="font:700 20px Manrope;line-height:1.4;color:#fff;margin:0 0 6px">Get pre-qualified with a soft credit pull that does not affect your score.</p>
+    <p style="font:500 14px Manrope;line-height:1.6;color:#d9cef0;margin:0"><a href="https://yachtway.com/boat-loans/get-pre-qualified" style="color:#fff;text-decoration:underline;text-underline-offset:3px">yachtway.com/boat-loans/get-pre-qualified</a></p>
+  </div>
+
+</x-import>
+</x-dc>
+</body>
+</html>
